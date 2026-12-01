@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وعي صحي | التهاب السحايا</title>
+<meta name="description" content="منصة توعية صحية بالتهاب السحايا موجهة للمجتمع العراقي – معلومات موثوقة مع مصادرها">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، طبي، واضح ومطمئن – لا تهويل
+   IDEA: كتيّب توعية من عيادة حديثة؛ كل صفحة "لوحة تعليمية" عليها رسم ومصدر
+   PICTURE: مقطع تخطيطي للدماغ والأغشية السحائية بطبقاتها، يتكرر في الرئيسية والتشريح
+   COLOUR and TYPE: أزرق طبي + كحلي عميق + تركواز للتفاعل؛ أحمر للطوارئ فقط. Readex Pro للعناوين، IBM Plex Sans Arabic للنص
+   LAYOUT: شريط علوي ثابت، شريط طوارئ دائم، صفحات بانتقال ناعم، أقسام بعرض كامل */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#0a2328);--sf:light-dark(#fffdf8,#0f3036);--sf2:light-dark(#e8eee8,#153d44);
+--ink:light-dark(#0d2a2f,#eef5f2);--mut:light-dark(#53696b,#a9c2bf);--line:light-dark(#dde3db,#21494f);
+--p:light-dark(#12707a,#8fe3c8);--pale:light-dark(#c3d6d2,#2c5a5f);--onp:light-dark(#ffffff,#0a2328);
+--acc:light-dark(#1f9e86,#8fe3c8);--sand:#f4d6a0;--sun:#f6c445;--sunbg:light-dark(#fdf0c4,#3a3110);--deep:#0e3b43;--deep2:#145059;--glow:#8fe3c8;
+--blue:var(--p);--navy:#0d2a2f;--teal:var(--acc);
+--red:light-dark(#c4251c,#ff8a80);--redbg:light-dark(#fde9e7,#3a1418);--amber:light-dark(#9a5b00,#ffc266);
+--ok:light-dark(#1b7a43,#5fd38d);--okbg:light-dark(#e3f4ea,#0f3322);--warnbg:light-dark(#fff2dc,#3a2a0c);
+--skin:#f1c7a5;--sh:none;--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3.2vw,34px)}h3{font-size:19px}
+p{margin:0 0 1em}a{color:var(--blue)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{top:8px}
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;max-width:1280px;margin:auto;padding:8px max(3vw,14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Readex Pro";font-weight:700;font-size:19px;flex:none}
+.brand small{display:block;font:500 11.5px "IBM Plex Sans Arabic";color:var(--mut);letter-spacing:0}
+nav.main{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+nav.main a{padding:8px 11px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+nav.main a:hover{background:var(--sf2)}nav.main a.on{background:var(--blue);color:#fff}
+.tools{display:flex;gap:6px;flex:none}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center;cursor:pointer}
+.ib:hover{border-color:var(--blue)}.ib svg{width:20px;height:20px}
+#menuBtn{display:none}
+.alert{background:var(--redbg);color:var(--red);font-size:14.5px;border-bottom:1px solid color-mix(in srgb,var(--red) 25%,transparent)}
+.alert .in{max-width:1280px;margin:auto;padding:7px max(3vw,14px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.alert b{font-weight:700}.alert a{color:inherit;font-weight:700;white-space:nowrap}
+.prog{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--teal),var(--blue));transform-origin:right;transform:scaleX(0);opacity:0}
+.prog.go{animation:prog .6s ease-out forwards}
+@keyframes prog{0%{transform:scaleX(0);opacity:1}80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:70;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgb(6 20 39/.5);animation:fade .25s}
+.drawer .pane{position:absolute;inset-block:0;inset-inline-end:0;width:min(330px,86vw);background:var(--sf);padding:18px;overflow:auto;animation:slideIn .3s cubic-bezier(.2,.8,.2,1)}
+.drawer .pane a{display:block;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.drawer .pane a.on{background:var(--sf2);color:var(--blue);font-weight:700}
+.drawer h4{font-size:13px;color:var(--mut);margin:14px 12px 4px}
+@keyframes slideIn{from{transform:translateX(-100%)}}
+@keyframes fade{from{opacity:0}}
+/* view transitions */
+#view{min-height:70vh}
+#view.out{opacity:0;transform:translateY(-10px);filter:blur(3px);transition:opacity .2s,transform .2s,filter .2s}
+#view.in{animation:pageIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px);filter:blur(4px)}}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* layout */
+.band{padding:clamp(28px,4.5vw,64px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:auto}
+.alt{background:var(--sf)}
+.lead{font-size:18.5px;color:var(--mut);max-width:62ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g2{display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:.35em}.card p:last-child{margin-bottom:0}
+a.card{text-decoration:none;color:var(--ink);display:block;transition:transform .2s,border-color .2s}
+a.card:hover{transform:translateY(-3px);border-color:var(--blue)}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--sf2);color:var(--blue);margin-bottom:12px}
+.ic svg{width:24px;height:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:12px;border:1px solid transparent;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn svg{width:18px;height:18px;flex:none}[hidden]{display:none!important}
+.btn.ghost{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn.teal{background:var(--teal);color:light-dark(#fff,#062a2a)}
+.btn.red{background:var(--red);color:light-dark(#fff,#2a0606)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.src{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:4px 0 0 6px}
+.src:hover{color:var(--blue);border-color:var(--blue)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--sf2);color:var(--blue);font-weight:500}
+.tag.red{background:var(--redbg);color:var(--red)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.amb{background:var(--warnbg);color:var(--amber)}
+.note{font-size:14px;color:var(--mut)}
+.pagehead{background:linear-gradient(160deg,var(--navy),#0b4f9c 70%,#0b8f8f);color:#fff;padding:clamp(34px,5vw,64px) max(4vw,16px) clamp(28px,4vw,48px)}
+.pagehead p{color:#d6e7fb;max-width:64ch;font-size:18px;margin:0}
+.pagehead .crumb{font-size:14px;color:#a9c9ee;margin-bottom:8px}
+.pagehead .row{margin-top:16px}
+.listen{background:rgb(255 255 255/.12);color:#fff;border:1px solid rgb(255 255 255/.3)}
+ul.clean{padding:0;margin:0;list-style:none}
+ul.ticks li{position:relative;padding-inline-start:26px;margin-bottom:8px}
+ul.ticks li::before{content:"";position:absolute;inset-inline-start:2px;top:.7em;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+ul.redl li::before{background:var(--red)}
+.emerg{border:2px solid var(--red);background:var(--redbg);border-radius:var(--r);padding:20px}
+.emerg h3{color:var(--red)}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 15% 10%,#0e5bb5 0%,transparent 60%),linear-gradient(160deg,#071a33,#0a2540 55%,#0a3d5c);color:#fff;padding:clamp(36px,6vw,80px) max(4vw,16px)}
+.hero h1{font-size:clamp(40px,7vw,68px);margin-bottom:.25em}
+.hero p{color:#cfe2f8;font-size:19px;max-width:52ch}
+.hero .fig{position:relative;aspect-ratio:1;max-width:520px;margin-inline:auto;width:100%}
+.hero .fig svg{width:100%;height:100%}
+.hero .btn.ghost{color:#fff;border-color:rgb(255 255 255/.5)}
+.fact{display:flex;gap:16px;align-items:flex-start}
+.fact .q{font-size:19px;font-family:"Readex Pro";font-weight:500;line-height:1.6;min-height:3.2em;transition:opacity .4s}
+/* type tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--sf);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .tabs button[aria-selected=true]{background:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{background:var(--blue)}}
+dl.kv{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:10px 18px;margin:0}
+dl.kv dt{font-weight:700;color:var(--blue)}dl.kv dd{margin:0}
+.sev{display:flex;gap:4px;align-items:center}.sev i{width:22px;height:8px;border-radius:4px;background:var(--line)}.sev i.f{background:var(--red)}
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px}
+.stage{position:relative;background:radial-gradient(circle at 50% 45%,var(--sf),var(--sf2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;touch-action:none;aspect-ratio:1;cursor:grab}
+.stage svg{width:100%;height:100%;display:block}
+.stage .ctl{position:absolute;inset-block-end:10px;inset-inline-start:10px;display:flex;gap:6px}
+.stage .ctl .ib{background:var(--sf)}
+.lyr{cursor:pointer;transition:opacity .3s,filter .3s}
+.dim .lyr{opacity:.28}.dim .lyr.sel{opacity:1;filter:drop-shadow(0 0 6px rgb(15 163 163/.8))}
+.lbtns{display:grid;gap:6px}
+.lbtns button{display:flex;align-items:center;gap:10px;text-align:start;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--sf);cursor:pointer}
+.lbtns button[aria-pressed=true]{border-color:var(--teal);background:var(--sf2);font-weight:700}
+.sw{width:16px;height:16px;border-radius:5px;flex:none;border:1px solid rgb(0 0 0/.15)}
+#bact circle{opacity:0}
+.inflamed #bact circle{animation:bpop 1.2s forwards}
+.inflamed #sas{fill:#e9d8a6}
+.inflamed #pia,.inflamed #arach{fill:#e26d5c;animation:pulse 1.6s ease-in-out infinite}
+@keyframes bpop{to{opacity:1}}
+@keyframes pulse{50%{opacity:.6}}
+/* body map */
+.bodymap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.bm{background:var(--sf2);border-radius:var(--r);padding:12px}
+.bm svg{width:100%;max-height:470px;display:block}
+.hot{cursor:pointer}
+.hot circle.p{fill:var(--teal);opacity:.35;animation:hp 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hot.sel circle.p{fill:var(--red);opacity:.6}
+@keyframes hp{50%{transform:scale(1.35);opacity:.15}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--sf);cursor:pointer;font-size:14.5px}
+.chips button[aria-pressed=true]{background:var(--teal);color:light-dark(#fff,#062a2a);border-color:var(--teal)}
+/* journey */
+.steps{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps button{text-align:start;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--sf);cursor:pointer;min-height:44px}
+.steps button b{display:block;color:var(--blue);font-family:"Readex Pro"}
+.steps button[aria-current=step]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent)}
+.scene{background:var(--sf2);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.scene svg{width:100%;display:block}
+.scene .g{opacity:.15;transition:opacity .6s}
+.scene .g.on{opacity:1}
+.drop{animation:drift 2.2s linear infinite}
+@keyframes drift{from{transform:translateX(0);opacity:1}to{transform:translateX(-120px);opacity:0}}
+/* quiz / myths */
+.qcard{max-width:760px;margin:auto}
+.opt{display:block;width:100%;text-align:start;min-height:50px;padding:12px 16px;margin-bottom:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrong{border-color:var(--red);background:var(--redbg)}
+.opt:disabled{cursor:default}
+.meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .5s}
+.exp{border-inline-start:4px solid var(--teal);background:var(--sf2);padding:12px 16px;border-radius:10px;margin-top:8px;animation:pageIn .4s}
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px dashed var(--line);color:var(--mut);font-size:14.5px}
+.badge.got{border-style:solid;border-color:var(--teal);color:var(--ink);background:var(--sf2)}
+.myth{perspective:1200px}
+.myth .face{border-radius:var(--r);padding:22px;border:1px solid var(--line);background:var(--sf);box-shadow:var(--sh);min-height:230px}
+.myth .stmt{font-family:"Readex Pro";font-size:20px;font-weight:500;margin:10px 0 16px}
+/* faq & glossary */
+.search{width:100%;min-height:50px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);font-size:16px}
+.search:focus{border-color:var(--blue);outline:none}
+details.qa{background:var(--sf);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.qa summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;gap:10px;justify-content:space-between;align-items:center}
+details.qa summary::after{content:"+";font-size:22px;color:var(--blue);flex:none;transition:transform .25s}
+details.qa[open] summary::after{transform:rotate(45deg)}
+details.qa .a{padding:0 18px 16px;animation:pageIn .35s}
+details.qa .short{color:var(--mut);font-weight:400;margin:0 18px 12px}
+.alpha{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}
+.alpha button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--sf);cursor:pointer;font-weight:700}
+.alpha button[aria-pressed=true]{background:var(--blue);color:#fff}
+.alpha button:disabled{opacity:.3;cursor:default}
+.term .en{direction:ltr;unicode-bidi:isolate;color:var(--teal);font-weight:500;font-size:15px}
+/* assistant */
+.chat{display:grid;grid-template-rows:auto 1fr auto;height:min(720px,78vh);background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.chat .tabs{padding:12px 12px 0;margin:0}
+.log{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.msg{max-width:86%;padding:12px 16px;border-radius:16px;animation:pageIn .35s}
+.msg.u{align-self:flex-start;background:var(--blue);color:#fff;border-end-start-radius:4px}
+.msg.b{align-self:flex-end;background:var(--sf);border:1px solid var(--line);border-end-end-radius:4px}
+.msg.b.em{border:2px solid var(--red);background:var(--redbg)}
+.msg .meta{font-size:13px;color:var(--mut);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--sf)}
+.composer input{flex:1;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-5px);opacity:.4}}
+/* data map */
+.tiles svg{width:100%;max-width:560px;display:block;margin:auto}
+.tile{cursor:pointer}
+.tile rect{fill:var(--sf);stroke:var(--line);stroke-width:1.5;transition:fill .2s}
+.tile:hover rect,.tile.sel rect{fill:var(--sf2);stroke:var(--blue)}
+.tile.mm rect{stroke:var(--teal);stroke-width:2.5}
+.tile text{fill:var(--ink);font:500 11.5px "IBM Plex Sans Arabic";text-anchor:middle}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+table.t th{color:var(--mut);font-weight:500;font-size:14px}
+td.num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+/* posters */
+.posters{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.poster{aspect-ratio:210/297;border-radius:12px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;color:#0a2540;background:#fff;border:1px solid #d5e2f0}
+.poster .ph{background:linear-gradient(150deg,#0e3b43,#12707a);color:#fff;padding:18px;box-shadow:inset 0 -4px 0 #f6c445}
+.poster .ph h3{font-size:22px;margin:0}
+.poster .pb{padding:14px 18px;flex:1;font-size:13.5px;line-height:1.6}
+.poster .pb li{margin-bottom:4px}
+.poster .pf{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid #d5e2f0;font-size:12px}
+.poster .qr{width:64px;height:64px;flex:none}.poster .qr img,.poster .qr canvas{width:100%!important;height:100%!important}
+.qrbig{width:220px;height:220px;background:#fff;padding:12px;border-radius:12px;margin:auto}.qrbig img,.qrbig canvas{width:100%!important;height:100%!important}
+.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-weight:500;font-size:15px}
+.field input,.field select{min-height:46px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--sf);font-size:16px}
+/* timeline */
+.tl{position:relative;padding-inline-start:34px}
+.tl::before{content:"";position:absolute;inset-inline-start:13px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .st{position:relative;margin-bottom:22px}
+.tl .st::before{content:attr(data-n);position:absolute;inset-inline-start:-34px;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+footer{background:#061427;color:#b9cde4;padding:44px max(4vw,16px) 28px;font-size:15px}
+footer a{color:#e6f0fb;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));max-width:1180px;margin:auto}
+footer h4{color:#fff;font-size:16px}
+footer li{margin-bottom:6px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;z-index:90;box-shadow:var(--sh);animation:pageIn .3s}
+@media (max-width:1060px){nav.main{display:none}#menuBtn{display:grid}.tools{margin-inline-start:auto}}
+@media (max-width:860px){.g2,.anat,.bodymap{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .fig{max-width:360px}}
+@media (max-width:600px){body{font-size:16px}.msg{max-width:94%}dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}.brand small{display:none}.chat{height:80vh}}
+
+/* ===== طبقة التصميم التفاعلي (مستوحاة من أسلوب الاستوديوهات) ===== */
+h1,h2,.mega,.disp{font-family:"Lalezar","Readex Pro",sans-serif;font-weight:400;letter-spacing:0}
+h2{font-size:clamp(34px,5.4vw,64px);line-height:1.05;color:var(--p)}
+h3{font-family:"Readex Pro"}
+.card{border-radius:24px;border:1.5px solid var(--line);background:var(--sf);box-shadow:none}
+a.card{transition:transform .35s cubic-bezier(.2,.9,.2,1.3),background .25s,color .25s}
+@media (hover:hover){a.card:hover{transform:rotate(-1.5deg) translateY(-6px);background:var(--p);color:var(--onp);border-color:var(--p)}}
+a.card:hover .note{color:inherit;opacity:.85}a.card:hover .ic{background:rgb(255 255 255/.18);color:inherit}
+.ic{border-radius:50%}
+.btn{border-radius:999px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 22px;padding-inline:22px 8px;gap:12px}
+.btn::after{content:"←";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;transition:transform .3s}
+.btn:hover::after{transform:translateX(-4px) rotate(-12deg)}
+.btn.sm::after,.btn.noarr::after{display:none}.btn.sm,.btn.noarr{padding:8px 18px}
+.btn.teal{background:var(--p);color:var(--onp)}.btn.teal::after{background:var(--onp);color:var(--p)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.ghost::after{display:none}.btn.ghost{padding:8px 20px}
+.btn.red{background:var(--red);color:#fff}.btn.red::after{background:#fff;color:var(--red)}
+.tag{border-radius:999px}
+/* header */
+header.top{background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:0}
+.bar{padding:10px max(3vw,14px)}
+.brand{font-family:"Lalezar";font-weight:400;font-size:28px;color:var(--p)}
+.brand small{font-family:"IBM Plex Sans Arabic";color:var(--mut)}
+nav.main{margin-inline:auto;gap:4px}
+nav.main a{border-radius:999px;background:var(--sf);font-size:14.5px;padding:7px 14px;transition:background .2s,transform .2s}
+nav.main a:hover{background:var(--sf2);transform:translateY(-2px)}nav.main a.on{background:var(--ink);color:var(--bg)}
+.ib{border-radius:999px;background:var(--sf);border:0}
+.askpill{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 5px 5px 16px;padding-inline:16px 5px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14.5px;white-space:nowrap}
+.askpill i{width:34px;height:34px;border-radius:50%;background:var(--p);display:grid;place-items:center;color:#fff;font-style:normal;transition:transform .3s}
+.askpill:hover i{transform:rotate(-20deg) scale(1.1)}
+#menuBtn{display:grid;width:auto;padding:0 16px;font-weight:700;font-size:14.5px}
+.alert{background:var(--red);color:#fff;border:0}.alert .in{font-size:14px;padding-block:6px}
+/* loader */
+#loader{position:fixed;inset:0;z-index:120;background:var(--bg);display:grid;place-items:center;transition:transform .8s cubic-bezier(.8,0,.2,1)}
+#loader.done{transform:translateY(-100%)}
+#loader .w{font-family:Lalezar;color:var(--p);font-size:clamp(70px,16vw,190px);line-height:1;display:flex;gap:.25em}
+#loader .w span{display:inline-block;animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+#loader .w span:nth-child(2){animation-delay:.18s}
+#loader .dot{position:absolute;bottom:12vh;width:120px;height:6px;border-radius:9px;background:var(--pale);overflow:hidden}
+#loader .dot::after{content:"";display:block;height:100%;width:100%;background:var(--p);transform-origin:right;animation:load 1.3s ease-in-out forwards}
+@keyframes drop{from{transform:translateY(-120%) rotate(-10deg);opacity:0}}
+@keyframes load{from{transform:scaleX(0)}}
+/* curtain transition */
+#curtain{position:fixed;inset:0;z-index:110;background:var(--p);transform:translateY(101%);display:grid;place-items:center;pointer-events:none}
+#curtain.cover{transform:none;transition:transform .42s cubic-bezier(.75,0,.25,1)}
+#curtain.leave{transform:translateY(-101%);transition:transform .5s cubic-bezier(.75,0,.25,1)}
+#curtain b{font-family:Lalezar;font-weight:400;color:var(--onp);font-size:clamp(44px,9vw,110px);opacity:0;transform:translateY(30px);transition:.35s .12s}
+#curtain.cover b{opacity:1;transform:none}
+/* full-screen menu */
+.drawer{background:var(--p);color:var(--onp);overflow:auto}
+.drawer.open{display:block;animation:menuIn .55s cubic-bezier(.75,0,.25,1)}
+@keyframes menuIn{from{clip-path:circle(0% at 8% 4%)}to{clip-path:circle(150% at 8% 4%)}}
+.drawer .scrim,.drawer .pane h4{display:none}
+.drawer .pane{position:relative;inset:auto;width:auto;background:transparent;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:30px;min-height:100%;animation:none}
+.mtop{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+.mtop b{font-family:Lalezar;font-weight:400;font-size:32px}
+.mclose{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--onp);color:var(--p);font-weight:700;cursor:pointer}
+#dnav{columns:2 260px;column-gap:30px}
+#dnav a{display:block;break-inside:avoid;font-family:Lalezar;font-size:clamp(28px,3.6vw,46px);line-height:1.25;color:var(--onp);padding:2px 0;opacity:0;transform:translateY(30px);animation:mlink .5s cubic-bezier(.2,.9,.2,1) forwards;text-decoration:none}
+#dnav a:hover{transform:translateX(-10px);opacity:.75}#dnav a.on{background:none;text-decoration:underline;text-underline-offset:8px}
+@keyframes mlink{to{opacity:1;transform:none}}
+.mside{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.mside svg{width:100%;max-width:260px;margin-inline:auto}
+.mside .note{color:inherit;opacity:.85}
+/* page head */
+.pagehead{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) max(4vw,16px) clamp(24px,4vw,40px)}
+.pagehead h1{font-size:clamp(52px,10vw,124px);line-height:1;color:var(--p);margin:.1em 0 .2em}
+.pagehead h1 span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.3,.4,1) both}
+.pagehead p{color:var(--mut);font-size:19px}
+.pagehead .crumb,.pagehead .crumb a{color:var(--mut)}
+.pagehead .hl{position:absolute;inset-inline-end:-80px;top:-40px;width:clamp(200px,28vw,380px);pointer-events:none;opacity:.9}
+.listen{background:var(--ink);color:var(--bg);border:0}
+.ptag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:clamp(13px,1.4vw,16px);padding:6px 16px;border-radius:999px;white-space:nowrap}
+.band.alt,.alt{background:var(--sf)}
+/* hero */
+.hero2{position:relative;overflow:hidden;min-height:calc(100vh - 100px);display:grid;align-content:start;padding:clamp(20px,4vw,40px) max(3vw,14px) 0}
+.mega{font-size:clamp(78px,17vw,240px);line-height:.92;color:var(--p);text-align:center;margin:0;position:relative;z-index:2}
+.mega .ln{display:block;overflow:hidden}.mega .ln span{display:inline-block;animation:rise 1s cubic-bezier(.2,.9,.2,1) both}
+.mega .ln:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}}
+.htags{position:absolute;inset:0;z-index:3;pointer-events:none}
+.htags .ptag{position:absolute;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.htags .t1{top:20%;inset-inline-end:14%;transform:rotate(-8deg);animation-delay:.7s}
+.htags .t2{top:6%;inset-inline-start:42%;transform:rotate(4deg);animation-delay:.85s}
+.htags .t3{top:46%;inset-inline-start:14%;transform:rotate(-5deg);animation-delay:1s}
+@keyframes pop{from{opacity:0;scale:.3}}
+.hsub{text-align:center;max-width:620px;margin:16px auto 0;color:var(--mut);font-size:18px;position:relative;z-index:2}
+.hsub .row{justify-content:center;margin-top:16px}
+.walkers{position:relative;z-index:1;display:flex;justify-content:center;gap:clamp(20px,8vw,120px);margin-top:10px;will-change:transform}
+.walkers svg{width:clamp(150px,20vw,240px);height:auto;overflow:visible}
+.loop{position:absolute;fill:none;stroke:var(--p);stroke-width:30;stroke-linecap:round;z-index:0;pointer-events:none;will-change:transform}
+.loop.a{width:clamp(220px,30vw,420px);inset-inline-end:-120px;top:30%}
+.loop.b{width:clamp(180px,24vw,340px);inset-inline-start:-110px;top:52%}
+.leg{transform-box:fill-box;transform-origin:50% 4%;animation:swing .5s ease-in-out infinite alternate}
+.leg.k{animation-delay:-.5s}
+.arm{transform-box:fill-box;transform-origin:50% 0}
+.bob{animation:bob .25s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+/* ribbon */
+.ribbon{position:relative;z-index:3;margin:0 -20px;padding:10px 0;background:var(--p);transform:rotate(-3deg);overflow:hidden;box-shadow:0 20px 0 -6px var(--pale)}
+.track{display:flex;width:max-content;direction:ltr;will-change:transform}
+.track span{font-family:Lalezar;color:var(--onp);font-size:clamp(34px,5vw,64px);white-space:nowrap;padding:0 .5em;direction:rtl}
+/* manifesto */
+.mani{height:230vh;position:relative}
+.mani .st{position:sticky;top:18vh;padding:0 max(5vw,16px);text-align:center}
+.mani .kicker{font-weight:700;margin-bottom:18px;letter-spacing:0}
+.rtext{font-family:Lalezar;font-size:clamp(32px,5.2vw,70px);line-height:1.3;max-width:1100px;margin:auto;color:var(--pale)}
+.rtext span{transition:color .25s}.rtext span.on{color:var(--p)}
+/* explore rows */
+.xrow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 8px;border-top:1.5px solid var(--ink);text-decoration:none;color:var(--ink);overflow:hidden}
+.xrow:last-child{border-bottom:1.5px solid var(--ink)}
+.xrow::before{content:"";position:absolute;inset:0;background:var(--p);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:0}
+@media (hover:hover){.xrow:hover::before{transform:scaleY(1)}}.xrow>*{position:relative;z-index:1;transition:color .3s,transform .4s}
+@media (hover:hover){.xrow:hover{color:var(--onp)}.xrow:hover .xt{transform:translateX(-14px)}}
+.xt{font-family:Lalezar;font-size:clamp(28px,4vw,52px);line-height:1.1}
+.xd{color:inherit;opacity:.75}
+.xa{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:22px}
+.xrow:hover .xa{transform:rotate(-35deg)}
+/* cta */
+.cta{background:var(--p);color:var(--onp);padding:clamp(40px,6vw,90px) max(4vw,16px);overflow:hidden}
+.cta .disp{font-size:clamp(56px,10vw,140px);line-height:.95;margin:0}
+.cta .disp small{display:block;font-size:.42em;opacity:.65;line-height:1.25;margin-top:12px}
+.cta .btn{background:var(--onp);color:var(--p)}.cta .btn::after{background:var(--p);color:var(--onp)}
+.cta .btn.ghost{background:transparent;color:var(--onp);border-color:var(--onp)}
+.cta svg{width:100%;max-width:330px;display:block;margin:auto;animation:wave 2.4s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes wave{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.factbig{font-family:Lalezar;font-size:clamp(26px,3.4vw,42px);line-height:1.35;color:var(--ink);min-height:3em;transition:opacity .4s}
+footer{background:var(--ink);color:var(--mut)}
+footer .giant{font-family:Lalezar;color:var(--p);font-size:clamp(80px,22vw,300px);line-height:.85;text-align:center;margin-top:30px;overflow:hidden;white-space:nowrap}
+@media (max-width:1180px){nav.main{display:none}}
+@media (max-width:860px){.drawer .pane{grid-template-columns:1fr}.mside svg{max-width:170px}.xrow{grid-template-columns:minmax(0,1fr) auto}.xd{display:none}.htags .t2{inset-inline-start:30%}.hero2{min-height:auto}}
+@media (max-width:600px){.htags{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.htags .ptag{position:static}.askpill span{display:none}.askpill{padding:5px}.brand{font-size:24px}.htags .t1{top:30%;inset-inline-end:4%}.htags .t3{top:52%;inset-inline-start:4%}.walkers svg{width:42vw}.loop{stroke-width:22}.mani{height:200vh}}
+
+.alert .short{display:none}
+#curtain:not(.cover):not(.leave){visibility:hidden}
+@media (max-width:600px){
+ .alert .long{display:none}.alert .short{display:inline}
+ .alert .in{padding:5px 14px;gap:6px;flex-wrap:nowrap;font-size:13.5px;justify-content:space-between}
+ .bar{padding:6px 12px;gap:8px}.ib{width:40px;height:40px}#menuBtn{padding:0 14px}
+ .hero2{padding:22px 16px 0;min-height:0}
+ .mega{font-size:clamp(84px,25vw,120px);line-height:1}
+ .htags{margin-top:14px}.htags .ptag{transform:rotate(-3deg)!important;font-size:13px;padding:5px 12px}
+ .htags .t2{transform:rotate(3deg)!important}
+ .hsub{font-size:16.5px;margin-top:14px}
+ .hsub .row{flex-direction:column;align-items:stretch;gap:10px}.hsub .btn{justify-content:center}
+ .walkers{gap:10px;margin-top:22px}.walkers svg{width:40vw;max-width:170px}
+ .loop{opacity:.22}.loop.a{top:58%;width:220px}.loop.b{display:none}
+ .ribbon{transform:rotate(-4deg)}.track span{font-size:30px}
+ .mani{height:auto;padding:30px 0 10px}.mani .st{position:static;padding:0 18px}
+ .rtext{font-size:clamp(28px,8.4vw,36px);line-height:1.4}
+ .pagehead{padding:26px 16px 18px}.pagehead .hl{display:none}
+ .pagehead h1{font-size:clamp(46px,14vw,70px)}.pagehead p{font-size:16.5px}
+ h2{font-size:clamp(32px,9vw,42px)}
+ .band{padding:30px 16px}
+ .cta{padding:36px 16px}.cta .disp{font-size:clamp(54px,16vw,76px)}.cta svg{max-width:190px;margin-top:10px}
+ .cta .row{flex-direction:column;align-items:stretch}.cta .btn{justify-content:center}
+ .xrow{padding:16px 4px;gap:12px}.xt{font-size:26px}.xa{width:42px;height:42px;font-size:18px}
+ .factbig{font-size:24px;min-height:4.2em}
+ footer .giant{font-size:24vw}
+ .drawer .pane{padding:18px;gap:18px}#dnav{columns:1}#dnav a{font-size:30px;line-height:1.35}
+ .mside svg{display:none}
+ .chat{height:calc(100svh - 150px);min-height:460px}
+}
+@media (prefers-reduced-motion:reduce){#loader{display:none}.mega .ln span,.pagehead h1 span{animation:none}}
+
+/* ===== v3: هوية كحلي/تركواز + هيدر نظيف + مجسم ثلاثي الأبعاد ===== */
+header.top{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;max-width:1320px;padding:10px max(3vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Lalezar;font-size:26px;color:var(--ink)}
+.brand .mark{width:34px;height:34px;color:var(--p);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.brand:hover .mark{transform:rotate(-120deg)}
+nav.main{justify-content:center;margin:0;gap:2px}
+nav.main a{background:none;border-radius:0;padding:8px 12px;font-weight:500;position:relative;color:var(--mut)}
+nav.main a::after{content:"";position:absolute;inset-inline:12px;bottom:2px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .3s;transform-origin:right}
+nav.main a:hover{background:none;transform:none;color:var(--ink)}nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+nav.main a.on{background:none;color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.menuB{display:inline-flex!important;align-items:center;gap:10px;width:auto!important;padding:0 14px!important;font-weight:700;font-size:14.5px}
+.bars{display:grid;gap:5px;width:18px}.bars i{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform .3s}
+.menuB:hover .bars i:last-child{transform:scaleX(.6);transform-origin:right}
+.askpill{background:var(--deep);color:#fff;padding-inline:18px 5px}
+:root[data-theme=dark] .askpill{background:var(--acc);color:var(--deep)}
+.askpill i{background:var(--acc);color:var(--deep);font-weight:700}
+.alert{background:var(--deep);color:#dcebe6}
+.alert .in{justify-content:center;font-size:13.5px;padding-block:6px;gap:10px;flex-wrap:nowrap}
+.alert .dot{width:8px;height:8px;border-radius:50%;background:#ff5a4f;flex:none;box-shadow:0 0 0 0 rgb(255 90 79/.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgb(255 90 79/0)}}
+.alert a{color:var(--glow)}
+@media (max-width:1100px){nav.main{display:none!important}.bar{grid-template-columns:auto 1fr}.tools{justify-self:end}}
+@media (max-width:600px){.mlabel{display:none}.menuB{padding:0 12px!important}.brand{font-size:22px}.brand .mark{width:28px;height:28px}}
+/* hero 3D */
+.hero3{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 22% 40%,rgb(143 227 200/.18),transparent 60%),radial-gradient(800px 600px at 85% 10%,rgb(244 214 160/.22),transparent 60%),linear-gradient(180deg,#0e3b43,#0a2a30);color:#f1f7f4;min-height:calc(100svh - 96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:20px;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.hero3::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.07) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero3 .txt{position:relative;z-index:2}
+.hero3 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--glow);border:1px solid rgb(143 227 200/.35);padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.hero3 .mega{font-size:clamp(76px,10.5vw,168px);line-height:.95;text-align:start;color:#fff}
+.hero3 .mega .ln:nth-child(2) span{color:transparent;-webkit-text-stroke:2px var(--glow);background:linear-gradient(90deg,var(--glow),var(--sand));-webkit-background-clip:text;background-clip:text}
+.hero3 p.lede{color:#c9dbd6;font-size:18.5px;max-width:46ch;margin:22px 0 26px}
+.hero3 .btn{background:#fff;color:var(--deep)}.hero3 .btn::after{background:var(--acc);color:var(--deep)}
+.hero3 .btn.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255/.4)}
+.hero3 .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid rgb(255 255 255/.12)}
+.hero3 .stats b{display:block;font-family:Lalezar;font-weight:400;font-size:34px;color:#fff;line-height:1.1}
+.hero3 .stats span{font-size:13.5px;color:#9fbcb8}
+.stage3{position:relative;z-index:1;aspect-ratio:1;width:100%;max-width:720px;justify-self:center}
+.stage3 canvas{width:100%!important;height:100%!important;display:block;cursor:grab;touch-action:pan-y}
+.stage3 .fb svg{width:100%;height:100%}
+.lbl{position:absolute;top:0;left:0;pointer-events:none;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13.5px;font-weight:700;color:#f1f7f4;transition:opacity .3s;will-change:transform}
+.lbl i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none;box-shadow:0 0 12px currentColor}
+.lbl span{background:rgb(14 59 67/.7);backdrop-filter:blur(6px);border:1px solid rgb(255 255 255/.14);padding:4px 10px;border-radius:999px}
+.hint3{position:absolute;bottom:4%;inset-inline:0;text-align:center;font-size:13px;color:#9fbcb8;pointer-events:none}
+.ribbon{direction:ltr;background:var(--acc);box-shadow:0 18px 0 -6px color-mix(in srgb,var(--acc) 35%,transparent)}
+.track span{color:var(--deep)}
+.rtext{color:var(--pale)}.rtext span.on{color:var(--ink)}
+.rtext span.on.k{color:var(--p)}
+.mani{background:var(--bg)}
+.cta{background:linear-gradient(160deg,#0e3b43,#145059);color:#fff}
+.cta .disp{color:#fff}.cta .disp small{color:var(--glow);opacity:1}
+.cta .btn{background:var(--acc);color:var(--deep)}.cta .btn::after{background:var(--deep);color:var(--acc)}
+#curtain{background:var(--deep)}#curtain b{color:var(--glow)}
+.drawer{background:linear-gradient(160deg,#0e3b43,#145059);color:#fff}
+#dnav a{color:#fff}#dnav a:hover{color:var(--glow);opacity:1}
+.mclose{background:var(--acc);color:var(--deep)}
+footer{background:#0a2a30;color:#9fbcb8}footer .giant{color:transparent;-webkit-text-stroke:1.5px rgb(143 227 200/.5)}
+#loader{background:var(--deep)}#loader .w{color:#fff}#loader .w span:nth-child(2){color:var(--glow)}#loader .dot{background:#1d4a52}#loader .dot::after{background:var(--glow)}
+.pagehead h1{color:var(--ink)}.pagehead h1 span:last-child{color:var(--p)}
+.hl path{stroke:var(--acc)!important}
+.ptag{background:var(--deep);color:#fff}
+.btn.teal{background:var(--p)}
+.xrow::before{background:var(--deep)}
+@media (hover:hover){.xrow:hover{color:#fff}.xrow:hover .xa{border-color:var(--glow);color:var(--glow)}}
+@media (hover:hover){a.card:hover{background:var(--deep);color:#fff;border-color:var(--deep)}}
+@media (max-width:900px){.hero3{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:26px}.stage3{max-width:460px;order:2}.hero3 .txt{order:1}}
+@media (max-width:600px){.hero3 .mega{font-size:clamp(70px,22vw,104px)}.hero3 p.lede{font-size:16.5px;margin:16px 0 20px}.hero3 .row{flex-direction:column;align-items:stretch}.hero3 .btn{justify-content:center}.hero3 .stats{gap:18px}.hero3 .stats b{font-size:28px}.stage3{max-width:100%;margin-top:-10px}.lbl{font-size:12px}.lbl span{padding:3px 8px}}
+#lbG svg,#lbV svg{width:100%;height:100%;display:block}#lbV{max-height:78vh}#lbV svg{max-height:78vh}
+
+/* ===== v5: شريط الأقسام + شريط الهاتف + توضيح الدماغ ===== */
+nav.main{display:none!important}
+.bar{grid-template-columns:auto 1fr}.tools{justify-self:end}
+.secbar{background:var(--deep);border-bottom:1px solid rgb(255 255 255/.06)}
+.secbar .in{max-width:1320px;margin:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:0 max(3vw,16px);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.secbar .in::-webkit-scrollbar{display:none}
+.secbar a{flex:none;font-size:13px;line-height:1;padding:9px 11px;color:#a9c2bf;text-decoration:none;border-radius:999px;margin:4px 0;transition:color .2s,background .2s;white-space:nowrap}
+.secbar a:hover{color:#fff;background:rgb(255 255 255/.06)}.secbar a.on{color:var(--deep);background:var(--glow)}
+.alert{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}.alert a{color:var(--p)}
+.tabbar{display:none}
+@media (max-width:900px){
+ .secbar{display:none}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(14px);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+ .tabbar a,.tabbar button{display:grid;justify-items:center;gap:3px;padding:6px 2px;color:#a9c2bf;text-decoration:none;font-size:11.5px;background:none;border:0;border-radius:16px;min-height:52px;cursor:pointer}
+ .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+ .tabbar .on{color:var(--deep);background:var(--glow)}
+ .tabbar .em{color:#ff8a80}.tabbar .em.on{background:#ff8a80;color:#2a0606}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .toast{bottom:96px}
+ #menuBtn{display:none!important}
+}
+/* hero labels */
+.lbl{pointer-events:auto;cursor:pointer;border:0;background:none;font:inherit;padding:0;color:inherit}
+.lbl i{width:24px;height:24px;display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:700;color:#0a2a30;background:var(--c);border:0;box-shadow:0 0 0 4px rgb(255 255 255/.12),0 0 16px var(--c);animation:lp 2.4s ease-in-out infinite}
+.lbl span{color:#fff;font-weight:500;transition:background .2s;display:none}.lbl.on span{display:inline}
+.lbl:hover span,.lbl.on span{background:rgb(255 255 255/.18)}
+.lbl.on i{box-shadow:0 0 0 6px rgb(255 255 255/.25),0 0 22px var(--c)}
+@keyframes lp{50%{box-shadow:0 0 0 8px rgb(255 255 255/.04),0 0 16px var(--c)}}
+.info3{position:absolute;inset-inline:6%;bottom:10%;display:grid;gap:2px;background:rgb(10 42 48/.72);backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.12);border-radius:16px;padding:10px 14px;font-size:14px;color:#dcebe6;text-align:start;pointer-events:none}
+.info3 b{color:var(--glow);font-size:15px}
+.legend3{position:absolute;top:1%;inset-inline:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;z-index:3}
+.legend3 button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 6px;padding-inline:6px 12px;border-radius:999px;border:1px solid rgb(255 255 255/.16);background:rgb(10 42 48/.6);backdrop-filter:blur(8px);color:#dcebe6;font:500 13px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.legend3 button i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0a2a30;font-style:normal;font-weight:700;font-size:12px}
+.legend3 button:hover,.legend3 button.on{background:rgb(255 255 255/.16);border-color:var(--c);color:#fff}
+/* anatomy */
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;font-size:12.5px;font-weight:700;flex:none}
+.lbtns button[aria-pressed=true] .num{background:var(--acc)}
+.mk{transition:opacity .3s}
+.inflamed .mk{opacity:.25}
+.stage .demo{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:8px;z-index:2}
+.stage .demo .btn{min-height:42px;font-size:14.5px;box-shadow:0 6px 20px rgb(0 0 0/.18)}
+.stage .cap{position:absolute;inset-inline:12px;bottom:64px;background:color-mix(in srgb,var(--deep) 88%,transparent);color:#fff;border-radius:14px;padding:12px 14px;z-index:2;animation:pageIn .4s}
+.stage .cap p{margin:8px 0 0;font-size:15px}
+@media (max-width:600px){.stage3{aspect-ratio:auto;display:flex;flex-direction:column}.stage3 canvas{order:1}.legend3{order:2}.info3{order:3}.stage3 canvas{aspect-ratio:1;height:auto!important}.legend3{position:static;margin-top:4px}.info3{position:static;margin-top:10px}.legend3 button{font-size:12px;min-height:32px;padding-inline:4px 9px}.lbl.on span{display:none}.info3{font-size:13px;bottom:6%}.stage .demo .btn{font-size:13.5px;min-height:40px;padding:6px 14px}.stage .cap{bottom:60px}.stage .cap p{font-size:14px}}
+
+/* ===== v6: انتقال بطبقتين منحنيتين ===== */
+#curtain{position:fixed;inset:0;z-index:110;pointer-events:none;visibility:hidden;transform:none!important;background:none!important;display:block!important;transition:none!important}
+#curtain.go{visibility:visible!important}
+#curtain .c1,#curtain .c2{position:absolute;left:0;right:0;top:-14vh;height:128vh;transform:translateY(110%);will-change:transform}
+#curtain .c1{background:var(--glow)}
+#curtain .c2{background:var(--deep);display:grid;place-items:center}
+#curtain.cover .c1{animation:cIn .55s cubic-bezier(.76,0,.24,1) forwards}
+#curtain.cover .c2{animation:cIn .55s .07s cubic-bezier(.76,0,.24,1) forwards}
+#curtain.leave .c2{animation:cOut .6s cubic-bezier(.76,0,.24,1) forwards}
+#curtain.leave .c1{animation:cOut .6s .07s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes cIn{from{transform:translateY(110%);border-radius:50% 50% 0 0/14vh 14vh 0 0}to{transform:translateY(0);border-radius:0}}
+@keyframes cOut{from{transform:translateY(0);border-radius:0}to{transform:translateY(-110%);border-radius:0 0 50% 50%/0 0 14vh 14vh}}
+#curtain .cin{text-align:center;color:#fff}
+#curtain b{display:block;font-family:Lalezar;font-weight:400;font-size:clamp(52px,10vw,130px);line-height:1;color:var(--glow);opacity:1!important;transform:none!important;transition:none!important}
+#curtain b span{display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg)}
+#curtain.cover b span{animation:cL .5s cubic-bezier(.2,1.2,.4,1) forwards}
+#curtain.leave b span{opacity:1;transform:none;animation:cLo .35s ease-in forwards}
+@keyframes cL{to{opacity:1;transform:none}}
+@keyframes cLo{to{opacity:0;transform:translateY(-40%)}}
+#curtain small{display:block;font-size:14px;color:#a9c2bf;margin-bottom:10px;opacity:0}
+#curtain.cover small{animation:cL .4s .25s forwards}
+#curtain .cl{display:block;width:120px;height:3px;border-radius:3px;margin:18px auto 0;background:rgb(255 255 255/.12);overflow:hidden;position:relative}
+#curtain .cl::after{content:"";position:absolute;inset:0;background:var(--glow);transform:scaleX(0);transform-origin:right}
+#curtain.cover .cl::after{animation:load .7s .1s ease-in-out forwards}
+.stage3 canvas{animation:fade3 .9s ease both}@keyframes fade3{from{opacity:0;transform:scale(.92)}}
+
+.start3{position:relative;z-index:1;display:grid;gap:10px;align-self:center;max-width:520px;width:100%;justify-self:center}
+.start3 .k{color:var(--glow);font-weight:700;margin:0 0 4px;font-size:14px}
+.start3 a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 20px;border-radius:20px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);color:#fff;text-decoration:none;transition:background .3s,transform .35s cubic-bezier(.2,.9,.2,1.3),border-color .3s;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.start3 a:nth-of-type(2){animation-delay:.1s}.start3 a:nth-of-type(3){animation-delay:.2s}.start3 a:nth-of-type(4){animation-delay:.3s}
+.start3 .n{font-family:Lalezar;font-size:30px;color:var(--glow);line-height:1;min-width:44px}
+.start3 b{display:block;font-family:"Readex Pro";font-size:19px}.start3 small{color:#a9c2bf;font-size:14px}
+.start3 i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgb(255 255 255/.25);transition:transform .3s,background .3s}
+@media (hover:hover){.start3 a:hover{background:rgb(255 255 255/.12);border-color:var(--glow);transform:translateX(-8px)}.start3 a:hover i{background:var(--glow);color:var(--deep);transform:rotate(-20deg)}}
+.start3 a.em .n{color:#ff8a80}
+@media (max-width:900px){.start3{max-width:none;order:2}}
+@media (max-width:600px){.start3 a{padding:14px;gap:12px}.start3 .n{font-size:24px;min-width:32px}.start3 b{font-size:17px}}
+
+/* ===== v8: لمسة صفراء جانبية + التوقيع ===== */
+.hero3 .mega .ln:nth-child(2) span{background:linear-gradient(90deg,var(--glow) 35%,var(--sun))!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero3 .eyebrow{border-color:rgb(246 196 69/.45);color:var(--sun)}
+.track .dot{font-style:normal;color:var(--sun);text-shadow:0 0 0 var(--deep)}
+.ribbon{box-shadow:0 18px 0 -6px var(--sun)}
+.rtext span.on.k{color:var(--ink);background:linear-gradient(transparent 62%,var(--sunbg) 62%);border-radius:4px}
+.pagehead h1 span:last-child{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--sun) 55%,transparent) 70%);border-radius:6px;padding-inline:4px}
+.ptag{box-shadow:inset 0 -3px 0 var(--sun)}
+#curtain .c1{background:var(--sun)!important}
+#curtain .cl::after{background:var(--sun)}
+.start3 a:nth-of-type(4) .n{color:var(--sun)}
+@media (hover:hover){.start3 a:hover i{background:var(--sun)!important;color:var(--deep)}}
+.badge.got{border-color:var(--sun);background:var(--sunbg)}
+.meter i{background:linear-gradient(90deg,var(--acc),var(--sun))}
+.btn::after{transition:transform .3s,background .3s}@media (hover:hover){.btn:not(.ghost):hover::after{background:var(--sun);color:var(--deep)}}
+.secbar a.on{box-shadow:inset 0 -2px 0 var(--sun)}
+.sig{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;max-width:1180px;margin:22px auto 0;padding-top:18px;border-top:1px solid rgb(255 255 255/.08)}
+.sig .note{color:#7d98b6}
+.sig .by{color:#a9c2bf;font-size:14.5px;display:inline-flex;align-items:center;gap:8px}
+.sig .by::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.sig .by b{color:var(--sun);font-family:"Readex Pro";font-weight:500}
+@media (max-width:600px){.sig{justify-content:center;text-align:center}}
+
+.sig .by{display:grid;justify-items:start;gap:2px;font-size:14px}
+.sig .by::before{display:none}
+.sig .by .dept{color:#a9c2bf;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.sig .by .dept::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+.sig .by b{font-size:17px}
+.sig .ig{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:40px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid rgb(246 196 69/.4);color:#fff;text-decoration:none;font-size:14px;transition:background .25s,border-color .25s,transform .25s}
+.sig .ig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;color:var(--sun)}
+.sig .ig:hover{background:var(--sun);border-color:var(--sun);color:var(--deep);transform:translateY(-2px)}.sig .ig:hover svg{color:var(--deep)}
+@media (max-width:600px){.sig .by{justify-items:center}}
+.sig .ig{margin:0 0 14px!important}.sig{padding-bottom:18px}
+</style>
+</head>
+<body>
+<a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">تخطَّ إلى المحتوى</a>
+<div class="prog" id="prog"></div>
+<header class="top">
+  <nav class="secbar" aria-label="أقسام المنصة"><div class="in" id="secnav"></div></nav>
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="وعي صحي – الصفحة الرئيسية"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-dasharray="3 3"/><circle cx="20" cy="20" r="7.5" fill="currentColor"/></svg><span id="brandName">وعي صحي</span></a>
+    <nav class="main" id="nav" aria-label="التنقل الرئيسي"></nav>
+    <div class="tools">
+      <button class="ib" id="themeBtn" aria-label="تبديل الوضع الفاتح والداكن" title="الوضع الفاتح/الداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="ib menuB" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false"><span class="bars"><i></i><i></i></span><span class="mlabel">القائمة</span></button>
+      <a class="askpill" href="#assistant"><span>اسأل المساعد</span><i aria-hidden="true">←</i></a>
+    </div>
+  </div>
+  <div class="alert" role="note"><div class="in"><span class="dot" aria-hidden="true"></span><span class="long">عند الاشتباه بالتهاب السحايا، اطلب الرعاية الطبية الطارئة فوراً. لا تعتمد على الموقع لتشخيص الحالة أو استبعاد المرض.</span><span class="short">عند الاشتباه: اطلب الطوارئ فوراً.</span> <a href="#emergency">متى أراجع الطبيب؟</a></div></div>
+</header>
+<div id="loader" aria-hidden="true"><div class="w"><span>وعي</span><span>صحي</span></div><div class="dot"></div></div>
+<div id="curtain" aria-hidden="true"><div class="c1"></div><div class="c2"><div class="cin"><small id="cnum"></small><b id="ctitle">وعي صحي</b><span class="cl"></span></div></div></div>
+<div class="drawer" id="drawer"><div class="pane" role="dialog" aria-label="القائمة"><div class="mtop"><b>وعي صحي</b><button class="mclose" data-close>✕ إغلاق</button></div><div id="dnav"></div><div class="mside"><svg viewBox="0 0 260 330" aria-hidden="true"><g transform="rotate(-8 130 90)"><rect x="38" y="22" width="184" height="124" rx="8" fill="#fff" stroke="#0d1630" stroke-width="4"/><text x="130" y="92" text-anchor="middle" font-family="Lalezar" font-size="46" fill="#12707a">اسألني!</text><circle cx="130" cy="118" r="12" fill="none" stroke="#0d1630" stroke-width="3"/><path d="M124 120q6 6 12 0" stroke="#0d1630" stroke-width="3" fill="none"/></g><rect x="98" y="190" width="84" height="150" rx="34" fill="#f1c7a5" stroke="#0d1630" stroke-width="4"/><rect x="104" y="112" width="26" height="104" rx="13" fill="#f1c7a5" stroke="#0d1630" stroke-width="4" transform="rotate(-6 117 160)"/><rect x="136" y="106" width="26" height="110" rx="13" fill="#f1c7a5" stroke="#0d1630" stroke-width="4" transform="rotate(5 149 160)"/><ellipse cx="96" cy="232" rx="16" ry="30" fill="#f1c7a5" stroke="#0d1630" stroke-width="4" transform="rotate(-25 96 232)"/><path d="M150 250q10 8 20 0M150 272q10 8 20 0" stroke="#0d1630" stroke-width="3" fill="none"/></svg><div><p style="font-family:Lalezar;font-size:30px;margin:0;line-height:1.2">عند الاشتباه: الطوارئ فوراً.</p><p class="note">منصة تثقيفية، وليست بديلاً عن الطبيب.</p><div class="row"><a class="mclose" style="display:inline-grid;place-items:center;text-decoration:none" href="#sources">المصادر</a><a class="mclose" style="display:inline-grid;place-items:center;text-decoration:none" href="#privacy">الخصوصية</a></div></div></div></div></div>
+<main id="view" tabindex="-1"></main>
+<footer>
+  <div class="cols">
+    <div><h4>وعي صحي</h4><p>منصة تثقيف صحي حول التهاب السحايا، تبدأ بالمجتمع العراقي. معلومات تثقيفية فقط، وليست بديلاً عن الطبيب.</p><p class="note" style="color:#8aa6c4">آخر مراجعة للمحتوى: 30 نوفمبر 2026</p></div>
+    <div><h4>الأهم</h4><ul class="clean"><li><a href="#symptoms">الأعراض</a></li><li><a href="#prevention">الوقاية واللقاحات</a></li><li><a href="#emergency">متى أراجع الطبيب؟</a></li><li><a href="#disease">تعرف على المرض</a></li></ul></div>
+    <div><h4>تعلّم وتفاعل</h4><ul class="clean"><li><a href="#assistant">المساعد الصحي</a></li><li><a href="#quiz">اختبر معلوماتك</a></li><li><a href="#anatomy">التشريح التفاعلي</a></li><li><a href="#myths">الشائعات والحقائق</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#library">المكتبة المرئية</a></li></ul></div>
+    <div><h4>عن المنصة</h4><ul class="clean"><li><a href="#privacy">الخصوصية وإخلاء المسؤولية</a></li><li><a href="#sources">المصادر الطبية</a></li></ul></div>
+  </div>
+  <div class="giant" aria-hidden="true">وعي صحي</div><div class="sig"><span class="note">© 2026 وعي صحي · المحتوى للتثقيف ولا يُستخدم للتشخيص</span><div class="by"><a class="ig" href="https://www.instagram.com/digitalhealth_warith/" target="_blank" rel="noopener" aria-label="حساب القسم على إنستغرام @digitalhealth_warith"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span dir="ltr">@digitalhealth_warith</span></a><span class="dept">قسم الصحة الرقمية الذكية</span></div></div>
+</footer>
+<nav class="tabbar" aria-label="التنقل السريع"><a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>الرئيسية</span></a><a href="#symptoms" data-t="symptoms"><svg viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg><span>الأعراض</span></a><a href="#assistant" data-t="assistant" class="mid"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>المساعد</span></a><a href="#emergency" data-t="emergency" class="em"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span>الطوارئ</span></a><button type="button" id="tabMore"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>الأقسام</span></button></nav>
+<script>
+{
+/* ============ إعدادات قابلة للتعديل ============ */
+const CONFIG={name:'وعي صحي',reviewed:'30 نوفمبر 2026'};
+
+/* ============ المصادر ============ */
+const S={
+who:{n:'منظمة الصحة العالمية – صحيفة وقائع: التهاب السحايا',s:'WHO',u:'https://www.who.int/ar/news-room/fact-sheets/detail/meningitis',d:'تحديث 29 سبتمبر 2026'},
+whoMen:{n:'منظمة الصحة العالمية – التهاب السحايا بالمكورات السحائية',s:'WHO',u:'https://www.who.int/news-room/fact-sheets/detail/meningococcal-meningitis',d:''},
+whoAfro:{n:'WHO AFRO – التهاب السحايا بالمكورات السحائية',s:'WHO',u:'https://www.afro.who.int/health-topics/meningococcal-meningitis',d:''},
+whoGl:{n:'إرشادات منظمة الصحة العالمية لتشخيص التهاب السحايا وعلاجه ورعايته',s:'WHO',u:'https://www.who.int/publications/i/item/9789240108042',d:'2025'},
+cdc:{n:'CDC – About Meningitis',s:'CDC',u:'https://www.cdc.gov/meningitis/about/index.html',d:''},
+cdcBac:{n:'CDC – About Bacterial Meningitis',s:'CDC',u:'https://www.cdc.gov/meningitis/about/bacterial-meningitis.html',d:''},
+cdcAll:{n:'CDC – Meningitis (الأنواع: بكتيري، فيروسي، فطري، طفيلي)',s:'CDC',u:'https://www.cdc.gov/meningitis/',d:''},
+medline:{n:'MedlinePlus (المكتبة الوطنية الأمريكية للطب) – Meningitis',s:'MedlinePlus',u:'https://medlineplus.gov/ency/article/000680.htm',d:''},
+paho:{n:'منظمة الصحة للبلدان الأمريكية – Meningitis',s:'PAHO/WHO',u:'https://www.paho.org/en/topics/meningitis',d:''},
+menmap:{n:'MenMap – النشرة الوبائية، العدد 6 (الأردن، مصر، العراق)',s:'MenMap/EMPHNET',u:'https://menmap.emphnet.net/wp-content/uploads/2025/11/MenMap-Issue-06_Final.pdf',d:'نوفمبر 2025'},
+pmcIraq:{n:'أول ترصد واسع لالتهاب السحايا بالمكورات السحائية في العراق (2018–2020)',s:'IJID/PMC',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9216274',d:'2022'},
+emro:{n:'WHO EMRO – خطة تقصٍّ واستجابة لزيادة الحالات في حلبجة والسليمانية',s:'WHO EMRO',u:'https://www.emro.who.int/ar/press-releases/2023-arabic/who-and-ministry-of-health-conduct-joint-investigation-and-response-plan-for-meningitis-outbreak-in-halabjah-and-sulaymaniyah.html',d:'2023'},
+nhs:{n:'NHS – Meningitis (هيئة الخدمات الصحية البريطانية)',s:'NHS',u:'https://www.nhs.uk/conditions/meningitis/',d:''},
+moh:{n:'وزارة الصحة العراقية – الموقع الرسمي',s:'وزارة الصحة',u:'https://moh.gov.iq',d:''}
+};
+const src=(...k)=>k.map(x=>S[x]?`<a class="src" href="${S[x].u}" target="_blank" rel="noopener" title="${S[x].n}">↗ ${S[x].s}</a>`:'').join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('waee_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('waee_'+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const I={
+brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg>',
+therm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 14.8V4a2 2 0 1 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+alarm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"/></svg>',
+book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="3"/></svg>',
+route:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h8a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h8"/></svg>',
+steth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>',
+heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+qr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-3"/></svg>',
+myth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
+hands:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 9V4a1.5 1.5 0 0 1 3 0v6M13 9V5a1.5 1.5 0 0 1 3 0v6M16 10a1.5 1.5 0 0 1 3 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.5L7 14"/></svg>',
+cough:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="10" r="6"/><path d="M15 9h2M16 12h4M15 15h2"/></svg>',
+cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12l-1.5 16h-9z"/><path d="M4 4l16 16"/></svg>',
+syringe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2l4 4M20 4l-9 9M15 5l4 4M14 6l-9 9-2 6 6-2 9-9M8 12l2 2"/></svg>',
+users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 5 5"/></svg>',
+play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>',
+stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+};
+
+/* ============ رسم الدماغ والأغشية (مشترك) ============ */
+function wavy(cx,cy,r,a,f,n=360){let p='';for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,rr=r+a*Math.sin(f*t)+a*.4*Math.sin(f*2.3*t);p+=(i?'L':'M')+(cx+rr*Math.cos(t)).toFixed(1)+','+(cy+rr*Math.sin(t)).toFixed(1)}return p+'Z'}
+const ring=(cx,cy,r)=>`M${cx-r},${cy}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`;
+const LAYERS=[
+{id:'scalp',ar:'فروة الرأس',en:'Scalp',c:'#d9a98b',loc:'الطبقة الخارجية التي تغطي الجمجمة.',fn:'تحمي الرأس من الخارج وتحتوي على الجلد والأوعية الدموية.',note:'ليست جزءاً من الأغشية السحائية.'},
+{id:'skull',ar:'عظم الجمجمة',en:'Skull',c:'#efe6d2',loc:'تحت فروة الرأس مباشرة.',fn:'درع عظمي صلب يحمي الدماغ من الصدمات.',note:'ليست جزءاً من الأغشية السحائية.'},
+{id:'dura',ar:'الأم الجافية',en:'Dura Mater',c:'#3f7fbf',loc:'الطبقة الخارجية من الأغشية السحائية، ملاصقة للسطح الداخلي للجمجمة.',fn:'غشاء سميك ومتين يوفّر حماية ميكانيكية ويحيط بالدماغ والحبل الشوكي.',note:'اسمها يعني "الأم الصلبة" لقوتها.'},
+{id:'arach',ar:'الأم العنكبوتية',en:'Arachnoid Mater',c:'#7fb6e8',loc:'الطبقة الوسطى، تحت الأم الجافية.',fn:'غشاء رقيق تمتد منه خيوط دقيقة تشبه نسيج العنكبوت نحو الأم الحنون، وتحدّ المساحة التي يجري فيها السائل الدماغي الشوكي.',note:'سُمّيت بهذا الاسم لشكل خيوطها.'},
+{id:'sas',ar:'المساحة تحت العنكبوتية والسائل الدماغي الشوكي',en:'Subarachnoid space · CSF',c:'#cde9fb',loc:'بين الأم العنكبوتية والأم الحنون.',fn:'يملؤها السائل الدماغي الشوكي الذي يعمل كوسادة تمتص الصدمات، ويساعد على نقل المواد وإزالة الفضلات.',note:'في التهاب السحايا المعدي تصل الجراثيم غالباً إلى هذا السائل، لذلك يحلّله الأطباء عبر البزل القطني لمعرفة السبب.'},
+{id:'pia',ar:'الأم الحنون',en:'Pia Mater',c:'#2fb8a6',loc:'الطبقة الداخلية، ملتصقة بسطح الدماغ وتتبع تعرجاته.',fn:'غشاء رقيق جداً غني بالأوعية الدموية الدقيقة التي تغذّي سطح الدماغ.',note:'اسمها يعني "الأم الرقيقة".'},
+{id:'brain',ar:'الدماغ (القشرة)',en:'Brain cortex',c:'#e9c6c9',loc:'داخل الأغشية الثلاث.',fn:'العضو المسؤول عن التفكير والحركة والإحساس.',note:'إذا امتد الالتهاب إلى نسيج الدماغ نفسه يُسمّى التهاب الدماغ (Encephalitis)، وهو حالة مختلفة.'}];
+function brainSVG(id,opt={}){const cx=300,cy=300,B=168;
+const gyri=wavy(cx,cy,B,5,22),gyriO=wavy(cx,cy,B+3,5,22);
+let tr='';for(let i=0;i<72;i++){const t=i/72*Math.PI*2,r1=B+9,r2=196;tr+=`M${(cx+r1*Math.cos(t)).toFixed(1)},${(cy+r1*Math.sin(t)).toFixed(1)}L${(cx+r2*Math.cos(t+.03)).toFixed(1)},${(cy+r2*Math.sin(t+.03)).toFixed(1)}`}
+let bac='';for(let i=0;i<34;i++){const t=(i*137.5)*Math.PI/180,r=B+10+((i*7)%14);bac+=`<circle cx="${(cx+r*Math.cos(t)).toFixed(1)}" cy="${(cy+r*Math.sin(t)).toFixed(1)}" r="2.6" fill="#b3261e" style="animation-delay:${(i*.06).toFixed(2)}s"/>`}
+let inner='';[120,82,46].forEach((r,k)=>inner+=`<path d="${wavy(cx,cy,r,4,14-k*3)}" fill="none" stroke="#c8959b" stroke-width="1.6" opacity=".55"/>`);
+const L=(i,d,extra='')=>`<path class="lyr" data-l="${i}" id="${i}" d="${d}" fill-rule="evenodd" ${extra}><title>${LAYERS.find(x=>x.id==i).ar}</title></path>`;
+return `<svg id="${id}" viewBox="0 0 600 600" role="img" aria-label="رسم تخطيطي لمقطع في الرأس يوضح الدماغ والأغشية السحائية الثلاث">
+<defs><radialGradient id="${id}g" cx="45%" cy="40%"><stop offset="0" stop-color="#f6dcdf"/><stop offset="1" stop-color="#dcaab0"/></radialGradient></defs>
+<ellipse cx="300" cy="560" rx="220" ry="18" fill="#000" opacity=".12"/>
+${L('scalp',ring(cx,cy,252)+ring(cx,cy,240),'fill="#d9a98b"')}
+${L('skull',ring(cx,cy,240)+ring(cx,cy,214),'fill="#efe6d2" stroke="#d8ccb2"')}
+${L('dura',ring(cx,cy,214)+ring(cx,cy,202),'fill="#3f7fbf"')}
+${L('arach',ring(cx,cy,202)+ring(cx,cy,196),'fill="#7fb6e8"')}
+<g>${L('sas',ring(cx,cy,196)+gyriO,'fill="#cde9fb"')}<path d="${tr}" stroke="#7fb6e8" stroke-width=".9" opacity=".7" pointer-events="none"/></g>
+${L('pia',gyriO+gyri,'fill="#2fb8a6"')}
+${L('brain',gyri,`fill="url(#${id}g)"`)}
+<g pointer-events="none">${inner}<path d="M300 140 V460" stroke="#c8959b" stroke-width="2" opacity=".45"/></g>
+<g id="bact" pointer-events="none">${bac}</g>
+</svg>`}
+
+/* ============ الصفحات ============ */
+const NAV=[['home','الرئيسية'],['symptoms','الأعراض'],['prevention','الوقاية'],['emergency','متى أراجع الطبيب؟'],['disease','تعرف على المرض'],['assistant','المساعد الصحي'],['quiz','اختبر معلوماتك'],['anatomy','التشريح التفاعلي'],['transmission','رحلة انتقال العدوى'],['myths','الشائعات والحقائق'],['faq','الأسئلة الشائعة'],['recovery','التعافي وما بعد المرض'],['data','البيانات في العراق'],['library','المكتبة المرئية'],['privacy','الخصوصية وإخلاء المسؤولية'],['sources','المصادر الطبية']];
+const MORE=[];
+const LOOP=`<svg class="hl" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 250C40 120 260 80 250 170S120 260 110 170 200 40 270 60" fill="none" stroke="var(--p)" stroke-width="26" stroke-linecap="round"/></svg>`;
+const head=(t,p,crumb='')=>`<section class="pagehead">${LOOP}<div class="wrap" style="position:relative"><div class="crumb"><a href="#home">الرئيسية</a> ‹ ${crumb||t}</div><h1>${t.split(' ').map((w,i)=>`<span style="animation-delay:${i*.08}s">${w}</span>`).join(' ')}</h1><p>${p}</p><div class="row"><button class="btn sm listen" data-listen>${I.play} استمع للصفحة</button><button class="btn sm listen" data-stop hidden>${I.stop} إيقاف</button></div></div></section>`;
+const card=(ic,t,b,href)=>href?`<a class="card rv" href="#${href}"><div class="ic">${I[ic]}</div><h3>${t}</h3><p class="note">${b}</p></a>`:`<div class="card rv"><div class="ic">${I[ic]}</div><h3>${t}</h3><p>${b}</p></div>`;
+const reviewed=`<p class="note">آخر مراجعة للمعلومات: ${CONFIG.reviewed}</p>`;
+
+const FACTS=[
+{t:'التهاب السحايا البكتيري حالة طبية طارئة، وقد يؤدي إلى الوفاة خلال ساعات دون علاج.',s:'paho'},
+{t:'تُعد اللقاحات أفضل وسيلة حماية من الأنواع الشائعة لالتهاب السحايا البكتيري، لكن لا يوجد لقاح واحد يحمي من جميع الأنواع.',s:'who'},
+{t:'التهاب السحايا الفطري لا ينتقل من شخص إلى آخر.',s:'cdcAll'},
+{t:'لا يمكن التمييز بين التهاب السحايا البكتيري والفيروسي من خلال الإحساس بالأعراض؛ الطبيب وحده يحدد السبب بالفحوص.',s:'medline'},
+{t:'قد يترك التهاب السحايا البكتيري آثاراً مثل فقدان السمع أو صعوبات التعلم لدى 10% إلى 20% من المتعافين.',s:'whoAfro'},
+{t:'تحدث تفشيات المكورات السحائية بصورة أكبر في الأماكن المزدحمة التي يكون فيها الناس على تماس قريب.',s:'who'},
+{t:'تنتقل المكورات السحائية والمكورات الرئوية عبر إفرازات الحلق والجهاز التنفسي، ولا تنتقل بالمصافحة العابرة أو عبر الهواء لمسافات بعيدة كالإنفلونزا.',s:'who'}];
+
+const HANDSVG=`<svg viewBox="0 0 260 330" aria-hidden="true"><g transform="rotate(-8 130 90)"><rect x="38" y="22" width="184" height="124" rx="8" fill="#fff" stroke="#0d1630" stroke-width="4"/><text x="130" y="92" text-anchor="middle" font-family="Lalezar" font-size="46" fill="#12707a">اسألني!</text><circle cx="130" cy="118" r="12" fill="none" stroke="#0d1630" stroke-width="3"/><path d="M124 120q6 6 12 0" stroke="#0d1630" stroke-width="3" fill="none"/></g><rect x="98" y="190" width="84" height="150" rx="34" fill="#f1c7a5" stroke="#0d1630" stroke-width="4"/><rect x="104" y="112" width="26" height="104" rx="13" fill="#f1c7a5" stroke="#0d1630" stroke-width="4" transform="rotate(-6 117 160)"/><rect x="136" y="106" width="26" height="110" rx="13" fill="#f1c7a5" stroke="#0d1630" stroke-width="4" transform="rotate(5 149 160)"/><ellipse cx="96" cy="232" rx="16" ry="30" fill="#f1c7a5" stroke="#0d1630" stroke-width="4" transform="rotate(-25 96 232)"/><path d="M150 250q10 8 20 0M150 272q10 8 20 0" stroke="#0d1630" stroke-width="3" fill="none"/></svg>`;
+let SC=[],RAF=0;window.addEventListener('scroll',()=>SC.forEach(f=>{try{f()}catch(e){}}),{passive:true});
+
+let CLEAN=[],TRANS=false;
+const P={};
+const MANI='نؤمن أن المعلومة الصحيحة في الوقت المناسب قد تنقذ حياة. لذلك نشرح التهاب السحايا بلغة بسيطة، مع مصدر واضح لكل معلومة، ودون تهويل أو تخويف. لا نشخّص ولا نعالج، بل نساعدك على أن تعرف متى تتحرك بسرعة.';
+const RIB=['المعرفة تحميك','لا تنتظر الطفح','التطعيم يحمي','اعرف الأعراض','اسأل طبيبك','تحقّق قبل أن تنشر'];
+const XR=[['disease','تعرف على المرض','الأنواع الأربعة وأسبابها وطرق انتقالها'],['anatomy','التشريح التفاعلي','طبقات الأغشية السحائية وكيف يحدث الالتهاب'],['symptoms','الأعراض','خريطة الجسم والعلامات حسب العمر'],['prevention','الوقاية واللقاحات','ما يحميك وما لا يحميك منه أي لقاح'],['transmission','رحلة انتقال العدوى','مراحل متتابعة لانتقال المكورات السحائية'],['myths','الشائعات والحقائق','صحيحة أم خاطئة؟ اختبر ما سمعته'],['data','البيانات في العراق','ما هو موثق فعلاً، مع مصدر كل رقم']];
+P.home={t:'الرئيسية',h:()=>`
+<section class="hero3">
+ <div class="txt">
+  <span class="eyebrow">● منصة توعية صحية · العراق</span>
+  <h1 class="mega"><span class="ln"><span>المعرفة</span></span><span class="ln"><span>تحميك</span></span></h1>
+  <p class="lede">التهاب السحايا التهابٌ يصيب الأغشية الرقيقة المحيطة بالدماغ والحبل الشوكي. بعض أنواعه حالة طارئة، ومعرفة علاماته مبكراً تصنع الفرق.</p>
+  <div class="row"><a class="btn" href="#symptoms">اعرف الأعراض</a><a class="btn ghost" href="#disease">تعرّف على المرض</a></div>
+  <div class="stats"><div><b>3</b><span>أغشية تحمي الدماغ</span></div><div><b>4</b><span>أنواع رئيسية للمرض</span></div><div><b>${Object.keys(S).length}</b><span>مصدراً طبياً موثوقاً</span></div></div>
+ </div>
+ <div class="start3">
+  <p class="k">ابدأ من هنا</p>
+  <a href="#symptoms"><span class="n">01</span><span><b>الأعراض</b><small>ما العلامات التي يجب الانتباه لها؟</small></span><i>←</i></a>
+  <a href="#prevention"><span class="n">02</span><span><b>الوقاية واللقاحات</b><small>كيف تحمي نفسك وعائلتك؟</small></span><i>←</i></a>
+  <a href="#emergency" class="em"><span class="n">03</span><span><b>متى أراجع الطبيب؟</b><small>العلامات التي تستدعي الطوارئ فوراً</small></span><i>←</i></a>
+  <a href="#assistant"><span class="n">04</span><span><b>اسأل المساعد الصحي</b><small>بالفصحى أو العراقية أو الإنجليزية</small></span><i>←</i></a>
+ </div>
+</section>
+<div style="overflow:hidden;padding:40px 0 30px;margin-top:-40px"><div class="ribbon" aria-hidden="true"><div class="track" id="track">${(RIB.map(t=>`<span>${t} <em class="dot">●</em></span>`).join('')).repeat(4)}</div></div></div>
+<section class="mani" id="mani"><div class="st"><div class="kicker">لماذا هذه المنصة؟</div><p class="rtext" id="rtext">${MANI.split(' ').map(w=>`<span class="${/تنقذ|حياة|بسيطة|مصدر|بسرعة/.test(w)?'k':''}">${w}</span>`).join(' ')}</p></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">أهم ما يجب أن تعرفه</h2>
+ <div class="grid">
+  ${card('brain','ما هو التهاب السحايا؟','التهاب في الأغشية المحيطة بالدماغ والحبل الشوكي، أكثر أسبابه شيوعاً العدوى الفيروسية والبكتيرية.','disease')}
+  ${card('therm','أبرز الأعراض','الحمى والصداع الشديد وتيبس الرقبة، وقد يرافقها القيء والحساسية للضوء والارتباك.','symptoms')}
+  ${card('shield','طرق الوقاية','لقاحات ضد أهم المسببات البكتيرية، مع النظافة وآداب السعال وعدم مشاركة الأدوات.','prevention')}
+  ${card('alarm','متى أطلب الرعاية الطبية؟','فوراً عند الاشتباه. لا تنتظر ظهور جميع الأعراض، ولا تنتظر الطفح الجلدي.','emergency')}
+ </div></div></section>
+<section class="band alt"><div class="wrap"><div class="row" style="justify-content:space-between"><span class="ptag">معلومة طبية</span><div class="row"><button class="btn sm ghost" id="factPrev" aria-label="المعلومة السابقة">→</button><button class="btn sm ghost" id="factNext" aria-label="المعلومة التالية">←</button></div></div><p class="factbig" id="factQ" aria-live="polite"></p><div id="factS"></div></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">اكتشف المنصة</h2><div class="rv">${XR.map(([k,t,d])=>`<a class="xrow" href="#${k}"><span class="xt">${t}</span><span class="xd">${d}</span><span class="xa" aria-hidden="true">←</span></a>`).join('')}</div></div></section>
+<section class="cta"><div class="wrap g2"><div><p class="disp">عندك سؤال؟<small>أو سمعت معلومة وتريد التأكد منها؟</small></p><p style="font-size:18px;opacity:.9;max-width:46ch">المساعد الصحي يجيب بالفصحى واللهجة العراقية والإنجليزية، من قاعدة معلومات مراجَعة ومع ذكر المصدر.</p><div class="row"><a class="btn" href="#assistant">ابدأ المحادثة</a><a class="btn ghost" href="#quiz">اختبر معلوماتك</a></div></div><div>${HANDSVG}</div></div></section>
+<section class="band"><div class="wrap"><h2 class="rv">مصادرنا</h2><p class="lead rv">منظمة الصحة العالمية، وCDC، والجهات الصحية العراقية، والإرشادات الطبية المعتمدة. كل معلومة مرتبطة بمصدرها.</p><div class="row rv">${src('who','cdc','moh','medline')}<a class="btn sm ghost" href="#sources">جميع المصادر</a></div><p class="note rv" style="margin-top:12px">الشركاء الطبيون: يُضاف هذا القسم عند توفر شراكات رسمية.</p></div></section>`,
+init(){let i=Math.floor(Math.random()*FACTS.length);const show=()=>{const q=$('#factQ');if(!q)return;q.style.opacity=0;setTimeout(()=>{q.textContent=FACTS[i].t;$('#factS').innerHTML=src(FACTS[i].s);q.style.opacity=1},200)};show();$('#factNext').onclick=()=>{i=(i+1)%FACTS.length;show()};$('#factPrev').onclick=()=>{i=(i-1+FACTS.length)%FACTS.length;show()};const tm=setInterval(()=>{if(!$('#factQ')){clearInterval(tm);return}i=(i+1)%FACTS.length;show()},9000);
+const words=$$('#rtext span'),mani=$('#mani');
+const small=matchMedia('(max-width:600px)');SC.push(()=>{
+const r=mani.getBoundingClientRect(),pr=small.matches?Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height*.95))):Math.min(1,Math.max(0,(-r.top+innerHeight*.35)/(r.height-innerHeight*.6)));const n=Math.round(pr*words.length);words.forEach((w,k)=>w.classList.toggle('on',k<n))});
+const tr=$('#track');let x=0,last=scrollY;const loop=()=>{if(!tr.isConnected)return;const v=Math.abs(scrollY-last);last=scrollY;x+=1.1+v*.4;const half=tr.scrollWidth/2;if(x>half)x-=half;tr.style.transform=`translateX(${x-half}px)`;RAF=requestAnimationFrame(loop)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)RAF=requestAnimationFrame(loop);SC.forEach(f=>f())}};
+
+const TYPES=[
+{k:'bac',t:'البكتيري',sev:4,cause:'بكتيريا، أهمها: المكورات السحائية (Neisseria meningitidis)، والمكورات الرئوية (Streptococcus pneumoniae)، والمستدمية النزلية من النوع ب (Hib)، والمكورات العقدية من المجموعة ب لدى حديثي الولادة. وقد تسببه بكتيريا السل بصورة أقل.',how:'تصل البكتيريا إلى مجرى الدم ثم إلى الأغشية السحائية والسائل الدماغي الشوكي، فيحدث التهاب سريع التطور.',severity:'الأخطر. حالة طارئة قد تؤدي إلى الوفاة خلال ساعات، ويموت نحو شخص من كل 6 مصابين، ويعاني شخص من كل 5 من مضاعفات شديدة.',spread:'تنتقل المكورات السحائية والرئوية عبر إفرازات الحلق والجهاز التنفسي (اللعاب، السعال، العطاس) عند المخالطة القريبة والمطوّلة. المكورات العقدية ب قد تنتقل من الأم إلى المولود أثناء الولادة.',treat:'يحتاج إلى دخول المستشفى وعلاج بالمضادات الحيوية عبر الوريد بأسرع وقت، ويحدد الطبيب نوعها وجرعتها.',prev:'لقاحات ضد المكورات السحائية والرئوية وHib، والعلاج الوقائي للمخالطين القريبين وفق تقدير الجهات الصحية.',s:['who','paho','cdcBac']},
+{k:'vir',t:'الفيروسي',sev:2,cause:'فيروسات، أكثرها شيوعاً الفيروسات المعوية (Enteroviruses)، وأيضاً فيروسات النكاف والهربس والحصبة والإنفلونزا وغيرها.',how:'تصل الفيروسات إلى الأغشية السحائية عبر الدم غالباً بعد عدوى في مكان آخر من الجسم.',severity:'غالباً أقل خطورة من البكتيري، ويتعافى معظم المصابين خلال نحو 7 إلى 10 أيام، لكنه قد يكون شديداً لدى الرضع وضعاف المناعة.',spread:'تختلف حسب الفيروس: الفيروسات المعوية تنتقل عبر البراز الملوث أو الإفرازات التنفسية، ومعظم المصابين بالفيروس لا يصابون بالتهاب السحايا.',treat:'لا يوجد علاج خاص لمعظم أنواعه؛ تقوم الرعاية على الراحة والسوائل، وقد يُستخدم مضاد للفيروسات في حالات مثل الهربس. المضادات الحيوية لا تعالج الفيروسات.',prev:'غسل اليدين، وتجنب مشاركة الأدوات، ولقاحات تحمي من فيروسات مسببة مثل النكاف والحصبة والجدري المائي والإنفلونزا.',s:['cdcAll','medline']},
+{k:'fun',t:'الفطري',sev:3,cause:'فطريات مثل المستخفية (Cryptococcus) والنوسجة (Histoplasma).',how:'يستنشق الشخص أبواغ الفطر من البيئة (التربة أو فضلات الطيور والخفافيش)، ثم ينتقل الفطر عبر الدم إلى الدماغ والحبل الشوكي.',severity:'نادر، لكنه خطير. يصيب غالباً ضعاف المناعة مثل المتعايشين مع فيروس نقص المناعة أو مرضى السرطان.',spread:'لا ينتقل من شخص إلى آخر.',treat:'مضادات فطريات لفترات طويلة تحت إشراف طبي في المستشفى.',prev:'لا يوجد لقاح. يُنصح ضعاف المناعة بتجنب الأماكن عالية الأبواغ وفق إرشاد الطبيب.',s:['cdcAll','who']},
+{k:'non',t:'غير المعدي',sev:2,cause:'أسباب لا علاقة لها بالعدوى، مثل بعض أنواع السرطان، ومرض الذئبة، وبعض الأدوية، وإصابات الرأس، وجراحات الدماغ.',how:'يحدث الالتهاب بسبب تفاعل الجسم أو المرض الأساسي وليس بسبب جرثومة.',severity:'تختلف حسب السبب الأساسي.',spread:'لا ينتقل بين الناس.',treat:'يعالج الطبيب السبب الأساسي.',prev:'لا توجد وقاية عامة؛ المتابعة الطبية للمرض الأساسي مهمة.',s:['cdcAll']}];
+P.disease={t:'تعرف على المرض',h:()=>`${head('تعرف على التهاب السحايا','شرح مبسط للمرض وأنواعه وأسبابه. المعلومات تثقيفية، والطبيب وحده يحدد التشخيص والعلاج.')}
+<section class="band"><div class="wrap g2">
+<div class="rv"><h2>ما هو التهاب السحايا؟</h2><p>التهاب السحايا (Meningitis) هو التهاب في <b>الأغشية السحائية</b>، وهي ثلاث طبقات رقيقة تحيط بالدماغ والحبل الشوكي. أكثر أسبابه شيوعاً العدوى الفيروسية والبكتيرية، والبكتيري أخطرها لسرعة تطوره.${src('who','cdc')}</p>
+<h3>أين توجد الأغشية السحائية وما وظيفتها؟</h3><p>تقع بين عظم الجمجمة (والعمود الفقري) وبين الدماغ (والحبل الشوكي). تحمي الجهاز العصبي المركزي، وتحتضن السائل الدماغي الشوكي الذي يعمل كوسادة تمتص الصدمات. <a href="#anatomy">استكشفها في التشريح التفاعلي ←</a></p>
+<h3>كيف يحدث الالتهاب؟</h3><p>في الأنواع المعدية تصل الجرثومة (غالباً عبر الدم) إلى السائل الدماغي الشوكي والأغشية، فيستجيب الجهاز المناعي بالتهاب يسبب تورّماً قد يضغط على الدماغ والأعصاب. وفي الأنواع غير المعدية يحدث الالتهاب بسبب مرض أو دواء أو إصابة.</p></div>
+<div class="card rv"><h3>الفرق بين التهاب السحايا والتهاب الدماغ</h3><dl class="kv"><dt>التهاب السحايا</dt><dd>يصيب <b>الأغشية</b> المحيطة بالدماغ والحبل الشوكي.</dd><dt>التهاب الدماغ</dt><dd>يصيب <b>نسيج الدماغ نفسه</b> (Encephalitis)، وغالباً ما يكون فيروسياً، وقد يسبب تغيرات في السلوك أو الوعي أو نوبات.</dd><dt>المشترك</dt><dd>قد يجتمعان أحياناً (التهاب السحايا والدماغ)، وكلاهما يحتاج إلى تقييم طبي عاجل.</dd></dl>${src('medline')}</div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2 class="rv">أنواع التهاب السحايا</h2><p class="lead rv">لكل نوع سبب وطريقة انتقال وخطورة مختلفة. لا تنتقل جميع الأنواع بالطريقة نفسها، وبعضها لا ينتقل أصلاً.</p>
+<div class="tabs" role="tablist">${TYPES.map((x,i)=>`<button role="tab" aria-selected="${!i}" data-t="${x.k}">التهاب السحايا ${x.t}</button>`).join('')}</div><div id="typeBox" class="card" aria-live="polite"></div>
+<p class="note" style="margin-top:12px">توجد أيضاً أنواع طفيلية وأميبية نادرة جداً.${src('cdcAll')}</p></div></section>
+<section class="band"><div class="wrap g2" style="align-items:start"><div class="rv"><h2>من هم الأكثر عرضة؟</h2><ul class="clean ticks"><li>الرضع والأطفال دون الخامسة.</li><li>ضعاف المناعة والمتعايشون مع فيروس نقص المناعة.</li><li>من يعيشون أو يتجمعون في أماكن مزدحمة، كالسكن الجماعي والتجمعات الكبيرة.</li><li>حديثو الولادة (المكورات العقدية ب من الأم أثناء الولادة).</li><li>غير المطعّمين ضد المسببات التي لها لقاحات.</li></ul>${src('who','paho')}</div>
+<div class="card rv"><h3>أرقام عالمية مهمة</h3><dl class="kv"><dt>2021</dt><dd>نحو 214 ألف وفاة بالتهاب السحايا عالمياً، قرابة نصفها لأطفال دون الخامسة.</dd><dt>البكتيري</dt><dd>يتوفى نحو شخص من كل 6 مصابين، ويعاني شخص من كل 5 من مضاعفات شديدة.</dd><dt>المتعافون</dt><dd>10% إلى 20% قد يعانون آثاراً مثل فقدان السمع أو صعوبات التعلم.</dd></dl>${src('paho','who','whoAfro')}<p class="note" style="margin-top:8px">ذكر هذه الأرقام للتوعية بأهمية العلاج المبكر والتطعيم، لا للتخويف.</p></div></div></section>
+<section class="band alt"><div class="wrap"><h2 class="rv">أسئلة يطرحها الناس كثيراً</h2><div class="qcard" style="max-width:none">${FAQ.filter(f=>['عام','الانتقال'].includes(f.c)).slice(0,6).map(f=>`<details class="qa"><summary>${f.q}</summary><p class="short">${f.s}</p><div class="a">${f.l}${src(f.src)}</div></details>`).join('')}<a class="btn sm ghost" href="#faq">كل الأسئلة الشائعة</a></div></div></section>`,
+init(){const show=k=>{const x=TYPES.find(t=>t.k==k);$$('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==k));const b=$('#typeBox');b.style.animation='none';b.offsetHeight;b.style.animation='pageIn .4s';b.innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">التهاب السحايا ${x.t}</h3><div class="sev" aria-label="درجة الخطورة العامة ${x.sev} من 4"><span class="note">الخطورة العامة</span>${[1,2,3,4].map(n=>`<i class="${n<=x.sev?'f':''}"></i>`).join('')}</div></div><dl class="kv" style="margin-top:14px"><dt>السبب</dt><dd>${x.cause}</dd><dt>طريقة الحدوث</dt><dd>${x.how}</dd><dt>درجة الخطورة</dt><dd>${x.severity}</dd><dt>الانتقال</dt><dd>${x.spread}</dd><dt>العلاج (تثقيفياً)</dt><dd>${x.treat}</dd><dt>الوقاية</dt><dd>${x.prev}</dd></dl><div style="margin-top:10px">${src(...x.s)}</div>`};$$('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));show('bac')}};
+
+const MK=[['scalp',246,-118],['skull',227,-104],['dura',208,-90],['arach',199,-76],['sas',184,-62],['pia',170,-48],['brain',120,-34]];
+const markers=()=>MK.map(([id,r,deg],i)=>{const t=deg*Math.PI/180,x=300+r*Math.cos(t),y=300+r*Math.sin(t);return `<g class="mk" data-l="${id}" pointer-events="none"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#0e3b43" stroke="#fff" stroke-width="2.5"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="IBM Plex Sans Arabic,Tahoma">${i+1}</text></g>`}).join('');
+P.anatomy={t:'التشريح التفاعلي',h:()=>`${head('التشريح التفاعلي','مقطع عرضي تخطيطي في الرأس. كل رقم على الرسم يقابل طبقة في القائمة؛ اضغط على أي طبقة لمعرفة موقعها ووظيفتها، ثم شاهد كيف يحدث الالتهاب.')}
+<section class="band"><div class="wrap anat">
+<div><div class="stage" id="stage">${brainSVG('anaB').replace('<g id="bact"',markers()+'<g id="bact"')}
+<div class="demo"><button class="btn teal noarr" id="infBtn">▶ شاهد كيف يحدث الالتهاب</button><button class="btn sm ghost" id="infReset" hidden>إيقاف وإعادة</button></div>
+<div class="cap" id="infCap" hidden><div class="meter"><i id="infBar" style="width:0"></i></div><p id="infStep"></p></div>
+<div class="ctl"><button class="ib" id="zin" aria-label="تكبير">+</button><button class="ib" id="zout" aria-label="تصغير">−</button><button class="ib" id="zreset" aria-label="إعادة الضبط" title="إعادة المشهد">⟲</button></div></div>
+<p class="note">رسم تخطيطي مبسط، والسماكات ليست بالمقياس الحقيقي. اسحب لتحريك الرسم، واستخدم عجلة الفأرة أو الأزرار للتكبير.</p></div>
+<div><div class="lbtns" id="lbtns">${LAYERS.map((l,i)=>`<button aria-pressed="false" data-l="${l.id}"><span class="num">${i+1}</span><span class="sw" style="background:${l.c}"></span><span>${l.ar}<br><span class="note" dir="ltr">${l.en}</span></span></button>`).join('')}</div>
+<div class="card" id="linfo" style="margin-top:12px" aria-live="polite"><h3>اختر طبقة</h3><p class="note">الأغشية السحائية الثلاث هي الطبقات 3 و4 و6: الأم الجافية، ثم الأم العنكبوتية، ثم الأم الحنون. وبين الأخيرتين المساحة التي يجري فيها السائل الدماغي الشوكي (5).</p></div></div>
+</div></section>
+<section class="band alt"><div class="wrap"><h2 class="rv">ماذا يحدث خطوة بخطوة؟</h2><div class="grid">
+${[['1','الوصول','تصل البكتيريا عادةً من الأنف والحلق إلى مجرى الدم، ثم تعبر إلى السائل الدماغي الشوكي.'],['2','التكاثر','تتكاثر في المساحة تحت العنكبوتية، فتتجمع خلايا المناعة ويصبح السائل عكراً.'],['3','الالتهاب','تلتهب الأم العنكبوتية والأم الحنون وتتورمان، فيظهر الصداع وتيبس الرقبة وقد يرتفع الضغط داخل الرأس.'],['4','العلاج المبكر','المضادات الحيوية في المستشفى توقف هذا التطور؛ لذلك لا يُنتظر عند الاشتباه.']].map(([n,t,d])=>`<div class="card rv"><span class="ptag">${n}</span><h3 style="margin-top:10px">${t}</h3><p class="note">${d}</p></div>`).join('')}
+</div><p class="note" style="margin-top:10px">مثال مبسط لالتهاب السحايا البكتيري؛ تختلف الآلية في الأنواع الأخرى.${src('who','medline')}</p></div></section>`,
+init(){const svg=$('#anaB'),stage=$('#stage');let vb={x:0,y:0,w:600};const set=()=>svg.setAttribute('viewBox',`${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.w.toFixed(1)}`);
+let tw=0;const tween=(to,ms=900)=>{cancelAnimationFrame(tw);const fr={...vb},t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;vb={x:fr.x+(to.x-fr.x)*e,y:fr.y+(to.y-fr.y)*e,w:fr.w+(to.w-fr.w)*e};set();if(k<1)tw=requestAnimationFrame(st)};tw=requestAnimationFrame(st)};
+const zoom=(f,cx=vb.x+vb.w/2,cy=vb.y+vb.w/2)=>{const nw=Math.min(600,Math.max(120,vb.w*f));vb.x=cx-(cx-vb.x)*nw/vb.w;vb.y=cy-(cy-vb.y)*nw/vb.w;vb.w=nw;set()};
+$('#zin').onclick=()=>zoom(.75);$('#zout').onclick=()=>zoom(1/.75);$('#zreset').onclick=()=>{tween({x:0,y:0,w:600},500);sel(null)};
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY<0?.85:1/.85,vb.x+(e.clientX-r.left)/r.width*vb.w,vb.y+(e.clientY-r.top)/r.height*vb.w)},{passive:false});
+let drag=null,moved=false;stage.addEventListener('pointerdown',e=>{if(e.target.closest('.ctl,.demo,.cap'))return;drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+const pm=e=>{if(!drag)return;const r=svg.getBoundingClientRect(),k=vb.w/r.width,dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;vb.x=drag.vx-dx*k;vb.y=drag.vy-dy*k;set()};const pu=()=>{drag=null};
+window.addEventListener('pointermove',pm);window.addEventListener('pointerup',pu);CLEAN.push(()=>{window.removeEventListener('pointermove',pm);window.removeEventListener('pointerup',pu)});
+const sel=id=>{svg.classList.toggle('dim',!!id);$$('.lyr',svg).forEach(p=>p.classList.toggle('sel',p.dataset.l==id));$$('.mk',svg).forEach(m=>m.style.opacity=!id||m.dataset.l==id?1:.35);$$('#lbtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==id));if(!id)return;const l=LAYERS.find(x=>x.id==id),n=LAYERS.indexOf(l)+1;$('#linfo').innerHTML=`<h3><span class="num">${n}</span> ${l.ar} <span class="note" dir="ltr">${l.en}</span></h3><dl class="kv"><dt>الموقع</dt><dd>${l.loc}</dd><dt>الوظيفة</dt><dd>${l.fn}</dd></dl><p class="note" style="margin-top:10px">${l.note}</p>`};
+$$('.lyr',svg).forEach(p=>p.addEventListener('click',()=>{if(!moved)sel(p.dataset.l)}));$$('#lbtns button').forEach(b=>b.onclick=()=>sel(b.dataset.l));
+const steps=[['تصل البكتيريا من الدم إلى السائل الدماغي الشوكي في المساحة تحت العنكبوتية (5).',0],['تتكاثر البكتيريا في السائل، فيصبح عكراً بسبب خلايا المناعة.',1],['تلتهب الأم العنكبوتية (4) والأم الحنون (6) وتتورمان، فيظهر الصداع وتيبس الرقبة.',2],['العلاج المبكر في المستشفى يوقف هذا التطور؛ لذلك لا يُنتظر عند الاشتباه.',3]];
+let tm=[];const stp=i=>{const e=$('#infStep'),b=$('#infBar');if(!e)return;e.textContent=steps[i][0];b.style.width=((i+1)/steps.length*100)+'%'};
+const stop=()=>{tm.forEach(clearTimeout);tm=[];svg.classList.remove('inflamed');$('#infCap').hidden=true;$('#infReset').hidden=true;$('#infBtn').hidden=false;tween({x:0,y:0,w:600},700)};
+$('#infBtn').onclick=()=>{stop();sel(null);$('#infBtn').hidden=true;$('#infReset').hidden=false;$('#infCap').hidden=false;stp(0);tween({x:300,y:40,w:290},1100);
+ tm.push(setTimeout(()=>{svg.classList.add('inflamed');stp(1)},2200),setTimeout(()=>stp(2),4800),setTimeout(()=>{stp(3);tween({x:150,y:90,w:420},900)},7600))};
+$('#infReset').onclick=stop;CLEAN.push(()=>tm.forEach(clearTimeout))}};
+const SYM=[
+{id:'fever',r:'body',t:'الحمى',d:'ارتفاع درجة الحرارة من الأعراض الشائعة، وقد تكون مفاجئة ومرتفعة في الحالات البكتيرية. قد تغيب أو تكون منخفضة لدى الرضع وكبار السن.'},
+{id:'head',r:'head',t:'الصداع الشديد',d:'صداع قوي ومستمر يختلف عن الصداع المعتاد، وغالباً يرافقه أعراض أخرى.'},
+{id:'neck',r:'neck',t:'تيبس الرقبة',d:'صعوبة أو ألم عند خفض الذقن نحو الصدر. قد لا يظهر لدى الرضع.'},
+{id:'light',r:'eyes',t:'الحساسية للضوء',d:'انزعاج أو ألم في العينين عند التعرض للضوء (Photophobia).'},
+{id:'vomit',r:'belly',t:'الغثيان والقيء',d:'شائع مع الحمى والصداع في التهاب السحايا.'},
+{id:'conf',r:'head',t:'الارتباك وتغير الوعي',d:'تشوش أو نعاس شديد أو صعوبة في الاستيقاظ. علامة خطر تستدعي الطوارئ.',em:1},
+{id:'seiz',r:'head',t:'النوبات (التشنجات)',d:'حركات لا إرادية أو فقدان وعي. علامة خطر تستدعي الطوارئ.',em:1},
+{id:'rash',r:'skin',t:'الطفح الذي لا يختفي بالضغط',d:'بقع حمراء أو أرجوانية لا تبهت عند الضغط عليها بكأس زجاجي، قد تظهر في عدوى المكورات السحائية (تسمم الدم). علامة طوارئ، لكن لا تنتظر ظهورها؛ فكثير من الحالات لا يظهر فيها طفح.',em:1}];
+const REG={head:'الرأس',eyes:'العينان',neck:'الرقبة',belly:'المعدة',skin:'الجلد',body:'الجسم كله'};
+P.symptoms={t:'الأعراض',h:()=>`${head('الأعراض','اضغط على مناطق الجسم لعرض الأعراض المرتبطة بها. غياب أي عرض لا يعني عدم الإصابة.')}
+<section class="band"><div class="wrap bodymap">
+<div class="bm rv"><svg viewBox="0 0 220 440" role="img" aria-label="رسم لجسم الإنسان مع نقاط تفاعلية">
+<g fill="var(--sf)" stroke="var(--blue)" stroke-width="2"><circle cx="110" cy="55" r="34"/><rect x="99" y="86" width="22" height="22" rx="6"/><path d="M62 112q48-14 96 0l8 120q-56 14-112 0z"/><path d="M62 116l-26 110 14 4 26-92M158 116l26 110-14 4-26-92"/><path d="M70 230l-6 190h22l20-150 8 0 20 150h22l-6-190z"/></g>
+<g fill="var(--blue)"><ellipse cx="98" cy="52" rx="4" ry="3"/><ellipse cx="122" cy="52" rx="4" ry="3"/></g>
+${[['head',110,30],['eyes',110,52],['neck',110,98],['belly',110,190],['skin',44,200],['body',150,150]].map(([r,x,y])=>`<g class="hot" data-r="${r}" tabindex="0" role="button" aria-label="${REG[r]}"><circle class="p" cx="${x}" cy="${y}" r="13"/><circle cx="${x}" cy="${y}" r="6" fill="var(--teal)" stroke="#fff" stroke-width="2"/></g>`).join('')}
+</svg><div class="chips" style="justify-content:center">${Object.entries(REG).map(([k,v])=>`<button data-r="${k}" aria-pressed="false">${v}</button>`).join('')}</div></div>
+<div><div id="symBox" aria-live="polite"><div class="grid">${SYM.map(s=>`<div class="card rv" data-sym="${s.id}"><h3>${s.t} ${s.em?'<span class="tag red">طارئ</span>':''}</h3><p class="note">${s.d}</p></div>`).join('')}</div></div>
+<div style="margin-top:8px">${src('cdc','who','medline')}</div></div>
+</div></section>
+<section class="band alt"><div class="wrap g2">
+<div class="emerg rv"><h3>${I.alarm.replace('<svg','<svg width="22" height="22" style="vertical-align:-4px"')} علامات تستدعي الطوارئ فوراً</h3><ul class="clean ticks redl"><li>حمى مع صداع شديد وتيبس الرقبة</li><li>طفح أحمر أو أرجواني لا يختفي بالضغط</li><li>ارتباك أو نعاس شديد أو صعوبة الإيقاظ</li><li>تشنجات أو فقدان الوعي</li><li>رضيع خامل جداً أو يرفض الرضاعة مع حمى أو انتفاخ في اليافوخ</li></ul><a class="btn red" href="#emergency">ماذا أفعل الآن؟</a></div>
+<div class="rv"><div class="card" style="margin-bottom:18px;border-inline-start:5px solid var(--red);border-radius:0 22px 22px 0"><h3>اختبار الكأس للطفح</h3><p class="note" style="margin:0">اضغط جانب كأس زجاجي شفاف على البقع: إذا بقيت ظاهرة ولم تبهت فهذه علامة طارئة. لا تنتظر ظهور الطفح؛ كثير من الحالات لا يظهر فيها، وعلى البشرة الداكنة افحص باطن الكفين والقدمين والجفون.</p>${src('nhs')}</div><h2>الأعراض حسب العمر</h2><h3>الرضع والأطفال الصغار</h3><p>قد لا تظهر الأعراض الكلاسيكية مثل تيبس الرقبة. انتبه إلى: الحمى أو انخفاض الحرارة، الخمول وقلة الحركة، التهيج والبكاء الحاد، ضعف الرضاعة أو رفضها، القيء، وانتفاخ اليافوخ (المنطقة الطرية أعلى الرأس).${src('cdc')}</p><h3>البالغون</h3><p>الحمى والصداع وتيبس الرقبة هي الأشيع، وقد يرافقها الغثيان والحساسية للضوء والارتباك. تظهر أعراض البكتيري عادة خلال 3 إلى 7 أيام من التعرض، وقد تتطور بسرعة كبيرة.</p><h3>كبار السن</h3><p>قد تكون الحمى خفيفة، ويظهر الارتباك أو النعاس كعرض رئيسي.</p></div>
+</div></section>`,
+init(){const pick=r=>{$$('.hot').forEach(h=>h.classList.toggle('sel',h.dataset.r==r));$$('.chips [data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==r));$$('[data-sym]').forEach(c=>{const s=SYM.find(x=>x.id==c.dataset.sym),on=!r||s.r==r||(r=='body'&&s.id=='fever');c.style.display=on?'':'none';if(on){c.style.animation='none';c.offsetHeight;c.style.animation='pageIn .4s'}})};
+$$('.hot').forEach(h=>{h.onclick=()=>pick(h.dataset.r);h.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(h.dataset.r)}}});$$('.chips [data-r]').forEach(b=>b.onclick=()=>pick(b.getAttribute('aria-pressed')=='true'?null:b.dataset.r))}};
+
+const VAX=[
+{n:'لقاحات المكورات السحائية المقترنة (MenACWY)',t:'المجموعات المصلية A وC وW وY من المكورات السحائية',w:'وفق التوصيات الوطنية؛ وكثيراً ما يُطلب للمسافرين إلى الحج والعمرة'},
+{n:'لقاح المكورات السحائية من المجموعة B (MenB)',t:'المجموعة المصلية B',w:'فئات محددة وفق توصيات الجهات الصحية'},
+{n:'اللقاح الخماسي المقترن (Men5CV)',t:'المجموعات A وC وW وY وX',w:'مستخدم أساساً في حزام التهاب السحايا الأفريقي'},
+{n:'لقاحات المكورات الرئوية (PCV / PPSV)',t:'أنماط متعددة من المكورات الرئوية',w:'الأطفال ضمن جداول التطعيم، وكبار السن وبعض المصابين بأمراض مزمنة'},
+{n:'لقاح المستدمية النزلية ب (Hib)',t:'بكتيريا Hib',w:'الرضع ضمن جدول التطعيم الروتيني (غالباً ضمن لقاح مركّب)'},
+{n:'لقاحات فيروسية (الحصبة والنكاف والحصبة الألمانية، الجدري المائي، الإنفلونزا)',t:'فيروسات قد تسبب التهاب السحايا الفيروسي',w:'وفق جدول التطعيم الوطني'}];
+P.prevention={t:'الوقاية',h:()=>`${head('الوقاية واللقاحات','خطوات بسيطة تقلل خطر العدوى، ولقاحات تحمي من أهم المسببات البكتيرية. لا يوجد لقاح واحد يحمي من جميع أنواع التهاب السحايا.')}
+<section class="band"><div class="wrap"><h2 class="rv">وسائل الوقاية اليومية</h2><div class="grid">
+${card('syringe','التطعيم','أكّد اكتمال جدول تطعيمات أطفالك، واسأل عن اللقاحات المناسبة لعمرك وحالتك وسفرك.')}
+${card('hands','غسل اليدين','بالماء والصابون لمدة 20 ثانية على الأقل، خاصة قبل الأكل وبعد استخدام الحمام وتغيير الحفاضات.')}
+${card('cough','آداب السعال والعطاس','غطِّ فمك وأنفك بمنديل أو بثني المرفق، وتخلص من المنديل فوراً ثم اغسل يديك.')}
+${card('cup','لا تشارك أدواتك','تجنب مشاركة الأكواب وأدوات الأكل وفرش الأسنان والسجائر وأحمر الشفاه، لأنها تنقل اللعاب.')}
+${card('users','المخالطون','عند تشخيص حالة بكتيرية، تحدد الجهات الصحية المخالطين القريبين الذين يحتاجون علاجاً وقائياً. لا تأخذ مضادات حيوية من تلقاء نفسك.')}
+${card('steth','راجع الطبيب عند الاشتباه','التشخيص والعلاج المبكران يقللان خطر المضاعفات والوفاة.')}
+</div>${src('who','cdc')}</div></section>
+<section class="band alt"><div class="wrap"><h2 class="rv">اللقاحات المرتبطة بمسببات التهاب السحايا</h2><p class="lead rv">كل لقاح يحمي من مسبب أو مجموعة مسببات محددة فقط. راجع مركز الرعاية الصحية الأولية أو طبيبك بشأن جدول التطعيمات المعتمد في العراق.</p>
+<div class="card rv" style="padding:6px 14px"><table class="t stack"><thead><tr><th>اللقاح</th><th>ما يستهدفه</th><th>من قد يحتاجه (عموماً)</th></tr></thead><tbody>${VAX.map(v=>`<tr><td><b>${v.n}</b></td><td>${v.t}</td><td>${v.w}</td></tr>`).join('')}</tbody></table></div>
+<p class="note" style="margin-top:10px">الفئات المذكورة عامة وتختلف التوصيات بين الدول. القرار النهائي للجهات الصحية الوطنية والطبيب.${src('who','whoMen','paho')}</p>
+<div class="card rv" style="margin-top:16px;border-inline-start:5px solid var(--amber)"><b>تنبيه:</b> لا يوجد لقاح ضد الأنواع الشائعة من التهاب السحايا الفيروسي، ولا ضد الفطري أو غير المعدي. التطعيم يقلل الخطر بشكل كبير لكنه لا يلغي الحاجة إلى مراجعة الطبيب عند ظهور الأعراض.</div></div></section>`};
+
+P.emergency={t:'متى أراجع الطبيب؟',h:()=>`${head('متى أراجع الطبيب؟','التهاب السحايا البكتيري حالة طبية طارئة. عند الاشتباه، لا تنتظر.','الطوارئ')}
+<section class="band"><div class="wrap">
+<div class="emerg rv" style="margin-bottom:20px"><h2 style="color:var(--red)">عند الاشتباه بالتهاب السحايا، اطلب الرعاية الطبية الطارئة فوراً.</h2><p style="margin:0">لا تعتمد على الموقع لتشخيص الحالة أو استبعاد المرض. توجّه إلى أقرب قسم طوارئ أو اتصل بخدمات الإسعاف المحلية.</p></div>
+<div class="grid">
+<div class="card rv" style="border-top:5px solid var(--red)"><h3>اتصل بالطوارئ أو توجه فوراً إذا ظهر:</h3><ul class="clean ticks redl"><li>طفح لا يختفي بالضغط</li><li>ارتباك، نعاس شديد، أو صعوبة في الإيقاظ</li><li>تشنجات أو فقدان الوعي</li><li>تدهور سريع خلال ساعات</li><li>رضيع خامل، يرفض الرضاعة، أو يافوخه منتفخ</li></ul></div>
+<div class="card rv" style="border-top:5px solid var(--amber)"><h3>اطلب تقييماً طبياً عاجلاً اليوم إذا ظهر:</h3><ul class="clean ticks"><li>حمى مع صداع شديد غير معتاد</li><li>تيبس الرقبة أو ألم عند ثنيها</li><li>قيء متكرر مع حمى</li><li>حساسية شديدة للضوء</li><li>أي أعراض بعد مخالطة شخص مصاب</li></ul></div>
+<div class="card rv"><h3>تذكّر</h3><ul class="clean ticks"><li>لا تنتظر ظهور جميع الأعراض.</li><li>لا تنتظر ظهور الطفح؛ كثير من الحالات لا يظهر فيها.</li><li>لا تعطِ مضادات حيوية في البيت قبل الفحص.</li><li>إذا تحسنت الحالة ثم ساءت، عُد فوراً.</li><li>أخبر الطبيب بأي مخالطة أو سفر حديث.</li></ul></div>
+</div>${src('cdcBac','medline','paho')}${reviewed}</div></section>`};
+
+const TJ=[
+{t:'الحامل أو المصاب',d:'تعيش المكورات السحائية في الأنف والحلق لدى بعض الناس دون أن يمرضوا (حاملون)، أو لدى شخص مصاب.'},
+{t:'الانتقال القريب',d:'تنتقل عبر إفرازات الجهاز التنفسي أو اللعاب عند المخالطة القريبة أو المطوّلة، مثل العيش في البيت نفسه أو التقبيل أو مشاركة الأكواب.'},
+{t:'الدخول إلى الجسم',d:'تستقر البكتيريا في الأنف والحلق. لدى معظم الناس لا يحدث مرض، لكنها لدى قلة تعبر إلى مجرى الدم.'},
+{t:'العدوى الغازية',d:'قد تسبب تسمم الدم (Septicemia) أو تصل إلى الأغشية السحائية فتسبب التهاب السحايا. هذه حالة طارئة.'}];
+P.transmission={t:'رحلة انتقال العدوى',h:()=>`${head('رحلة انتقال العدوى','مثال تعليمي: المكورات السحائية. طرق الانتقال تختلف باختلاف المسبب، ولا تنطبق هذه الرحلة على جميع الأنواع.')}
+<section class="band"><div class="wrap">
+<div class="scene rv"><svg viewBox="0 0 800 300" role="img" aria-label="مشهد يوضح مراحل انتقال المكورات السحائية">
+<g class="g" data-s="0"><circle cx="640" cy="110" r="34" fill="#f2c9a8"/><rect x="600" y="150" width="80" height="110" rx="30" fill="#3f7fbf"/><circle cx="660" cy="118" r="7" fill="#b3261e"/><circle cx="650" cy="128" r="5" fill="#b3261e"/><text x="640" y="285" text-anchor="middle" fill="var(--ink)" font-size="15">حامل/مصاب</text></g>
+<g class="g" data-s="1">${[0,1,2,3,4,5].map(i=>`<circle class="drop" cx="${600-i*6}" cy="${110+(i%3)*8}" r="${3+i%2}" fill="#5aa9ff" style="animation-delay:${i*.3}s"/>`).join('')}<text x="490" y="80" text-anchor="middle" fill="var(--mut)" font-size="14">مسافة قريبة ومخالطة مطوّلة</text></g>
+<g class="g" data-s="2"><circle cx="360" cy="110" r="34" fill="#e8b996"/><rect x="320" y="150" width="80" height="110" rx="30" fill="#0b8f8f"/><circle cx="342" cy="114" r="5" fill="#b3261e"/><text x="360" y="285" text-anchor="middle" fill="var(--ink)" font-size="15">شخص مخالط</text></g>
+<g class="g" data-s="3"><path d="M300 180 C230 180 230 90 160 90" stroke="#b3261e" stroke-width="4" fill="none" stroke-dasharray="8 6"/><circle cx="120" cy="90" r="42" fill="#e9c6c9" stroke="#2fb8a6" stroke-width="6"/><path d="M100 90c7-9 13 9 20 0s13 9 20 0" stroke="#b07a80" stroke-width="2.4" fill="none"/><text x="120" y="160" text-anchor="middle" fill="var(--ink)" font-size="15">الدم ← السحايا</text></g>
+</svg></div>
+<div class="steps" style="margin-top:16px" id="tjSteps">${TJ.map((s,i)=>`<button data-i="${i}"><b>${i+1}. ${s.t}</b><span class="note">${s.d}</span></button>`).join('')}</div>
+<div class="row" style="margin-top:14px"><button class="btn teal" id="tjPlay">${I.play} تشغيل الرحلة</button><button class="btn ghost" id="tjReset">إعادة</button></div>
+<div class="card" style="margin-top:20px"><h3>تذكّر</h3><ul class="clean ticks"><li>المصافحة العابرة أو الوجود في الغرفة نفسها لفترة قصيرة ليس طريقة الانتقال المعتادة.</li><li>المكورات العقدية ب قد تنتقل من الأم إلى المولود أثناء الولادة.</li><li>الفيروسات المعوية تنتقل بطرق مختلفة (البراز الملوث والإفرازات).</li><li>الفطري وغير المعدي لا ينتقلان بين الناس.</li></ul>${src('who','whoMen','cdcAll')}</div>
+</div></section>`,
+init(){let tm=[];const on=n=>{$$('.scene .g').forEach(g=>g.classList.toggle('on',+g.dataset.s<=n));$$('#tjSteps button').forEach(b=>{if(+b.dataset.i==n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})};
+$$('#tjSteps button').forEach(b=>b.onclick=()=>{tm.forEach(clearTimeout);on(+b.dataset.i)});$('#tjPlay').onclick=()=>{tm.forEach(clearTimeout);tm=[0,1,2,3].map(i=>setTimeout(()=>on(i),i*1800))};$('#tjReset').onclick=()=>{tm.forEach(clearTimeout);on(-1)};on(-1)}};
+
+P.recovery={t:'التعافي وما بعد المرض',h:()=>`${head('التعافي وما بعد المرض','يتعافى كثير من المصابين، خاصة بالعلاج المبكر. وبعض الحالات تحتاج إلى متابعة وتأهيل، والدعم متاح.')}
+<section class="band"><div class="wrap"><div class="grid">
+${card('steth','متابعة الطبيب','الالتزام بمواعيد المراجعة بعد الخروج من المستشفى، حتى لو بدا التعافي كاملاً.')}
+${card('alarm','المضاعفات المحتملة','قد يترك التهاب السحايا البكتيري آثاراً مثل فقدان السمع وصعوبات التعلم ومشكلات في الذاكرة أو الحركة لدى نسبة من المتعافين.')}
+${card('brain','فحص السمع والوظائف العصبية','يُنصح عادة بفحص السمع بعد التهاب السحايا البكتيري، ومتابعة النمو والتعلم لدى الأطفال.')}
+${card('heart','التأهيل الطبي','العلاج الطبيعي والوظيفي وعلاج النطق يساعد على استعادة المهارات عند الحاجة.')}
+${card('users','الدعم النفسي والاجتماعي','التعب والقلق وتغير المزاج شائعة بعد المرض. الحديث مع مختص ودعم الأسرة جزء من التعافي.')}
+</div><p class="note" style="margin-top:14px">التهاب السحايا الفيروسي يُشفى منه معظم المصابين دون آثار دائمة.${src('whoAfro','who','medline')}</p></div></section>`};
+
+const GOVS=[['نينوى',1,0],['دهوك',2,0],['أربيل',3,0],['صلاح الدين',2,1],['كركوك',3,1],['السليمانية',4,1],['حلبجة',5,1],['الأنبار',0,2],['بغداد',2,2],['ديالى',3,2],['كربلاء',1,3],['بابل',2,3],['واسط',3,3],['النجف',1,4],['القادسية',2,4],['ميسان',4,4],['المثنى',2,5],['ذي قار',3,5],['البصرة',4,5]];
+/* البيانات قابلة للتعديل: ضع هنا الأرقام الرسمية عند صدورها مع مصدرها وفترتها */
+const GOVDATA={'بغداد':{mm:'مستشفيات رصد ضمن شبكة MenMap (مستشفى الطفل المركزي، العلوية، ابن البلدي)'},'البصرة':{mm:'مستشفى البصرة للأطفال ضمن شبكة MenMap'},'كربلاء':{mm:'مستشفى كربلاء للأطفال ضمن شبكة MenMap'},'كركوك':{mm:'مستشفى كركوك للأطفال ضمن شبكة MenMap'},'السليمانية':{ev:'زيادة في الحالات بين الأطفال عام 2023 استدعت خطة تقصٍّ مشتركة مع منظمة الصحة العالمية.',s:'emro'},'حلبجة':{ev:'زيادة في الحالات بين الأطفال عام 2023 استدعت خطة تقصٍّ مشتركة مع منظمة الصحة العالمية.',s:'emro'}};
+P.data={t:'البيانات في العراق',h:()=>`${head('البيانات والإحصائيات في العراق','نعرض فقط ما نشرته جهات رسمية أو ترصد علمي موثوق، مع المصدر والفترة. لا نخترع أرقاماً.')}
+<section class="band"><div class="wrap">
+<div class="card rv" style="border-inline-start:5px solid var(--amber);margin-bottom:20px"><b>الوضع الحالي للبيانات:</b> عند آخر مراجعة (${CONFIG.reviewed}) لم نعثر على أعداد رسمية منشورة لحالات التهاب السحايا في العراق لعام 2026 على مستوى المحافظات. لا نصف الوضع بأنه وباء دون إعلان رسمي. تابع وزارة الصحة العراقية للبيانات المحدّثة.${src('moh')}</div>
+<div class="g2" style="align-items:start"><div class="tiles rv"><svg viewBox="0 0 560 520" role="img" aria-label="خريطة تخطيطية مبسطة لمحافظات العراق">${GOVS.map(([n,x,y])=>`<g class="tile ${GOVDATA[n]?.mm?'mm':''}" data-g="${n}" tabindex="0" role="button" aria-label="${n}"><rect x="${(5-x)*90+10}" y="${y*84+10}" width="82" height="74" rx="12"/><text x="${(5-x)*90+51}" y="${y*84+52}">${n}</text></g>`).join('')}</svg>
+<p class="note">خريطة تخطيطية (مربعات) توضح الترتيب التقريبي للمحافظات وليست حدوداً جغرافية دقيقة. الإطار التركوازي: محافظة فيها مستشفى رصد ضمن شبكة MenMap.</p></div>
+<div class="card" id="govBox" aria-live="polite"><h3>اختر محافظة</h3><p class="note">اضغط على أي محافظة لعرض البيانات المتاحة لها.</p></div></div>
+<h2 style="margin-top:36px" class="rv">بيانات موثقة متاحة</h2>
+<div class="card rv" style="padding:6px 14px"><table class="t stack"><thead><tr><th>المؤشر</th><th>الفترة</th><th>القيمة</th><th>المصدر</th></tr></thead><tbody>
+<tr><td>حالات التهاب السحايا البكتيري المؤكدة في العراق عبر مستشفيات الرصد (ليست إجمالياً وطنياً)</td><td>منذ ديسمبر 2023 حتى صدور النشرة</td><td class="num">275</td><td>${src('menmap')}</td></tr>
+<tr><td>حالات مشتبه بها شملها أول ترصد واسع في 18 مستشفى (مشتبه بها، وليست مؤكدة)</td><td>يونيو 2018 – مايو 2020</td><td class="num">2314</td><td>${src('pmcIraq')}</td></tr>
+<tr><td>زيادة حالات لدى الأطفال في حلبجة والسليمانية</td><td>2023</td><td>حدث موثق</td><td>${src('emro')}</td></tr>${STATS.map(x=>`<tr><td>${x.metric} — ${x.gov}${x.status=='confirmed'?' <span class="tag ok">مؤكدة</span>':x.status=='suspected'?' <span class="tag amb">مشتبه بها</span>':''}</td><td>${x.period}<br><span class="note">آخر تحديث: ${x.updated}</span></td><td class="num">${x.value}</td><td>${x.url?`<a class="src" href="${x.url}" target="_blank" rel="noopener">↗ ${x.srcName}</a>`:x.srcName}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="note" style="margin-top:10px">لا نعرض رسماً بيانياً للمقارنة بين الفترات لأن البيانات المتاحة غير قابلة للمقارنة (مصادر ومنهجيات وتعريفات مختلفة). سيُضاف عند توفر سلسلة رسمية متسقة.</p>
+</div></section>`,
+init(){const pick=n=>{$$('.tile').forEach(t=>t.classList.toggle('sel',t.dataset.g==n));const d=GOVDATA[n]||{};$('#govBox').innerHTML=`<h3>${n}</h3><dl class="kv"><dt>الحالات الرسمية</dt><dd>${STATS.filter(x=>x.gov==n).map(x=>`<b>${x.value}</b> ${x.metric} (${x.status=='confirmed'?'مؤكدة':x.status=='suspected'?'مشتبه بها':''}) · ${x.period} · ${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${x.srcName}</a>`:x.srcName}`).join('<br>')||'لا تتوفر بيانات موثوقة حالياً'}</dd><dt>آخر تحديث</dt><dd>${CONFIG.reviewed} (مراجعة المنصة)</dd>${d.mm?`<dt>الترصد</dt><dd>${d.mm} ${src('menmap')}</dd>`:''}${d.ev?`<dt>أحداث موثقة</dt><dd>${d.ev} ${src(d.s)}</dd>`:''}</dl>`};$$('.tile').forEach(t=>{t.onclick=()=>pick(t.dataset.g);t.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(t.dataset.g)}}})}};
+
+/* ============ الشائعات ============ */
+const MYTHS=[
+{s:'التهاب السحايا ينتقل عن طريق المصافحة.',a:false,e:'المسببات البكتيرية الشائعة تنتقل عبر إفرازات الحلق والجهاز التنفسي عند المخالطة القريبة، وليس بالمصافحة العابرة. غسل اليدين يبقى عادة صحية مفيدة.',src:'who'},
+{s:'جميع أنواع التهاب السحايا معدية.',a:false,e:'الفطري وغير المعدي لا ينتقلان بين الناس. البكتيري وبعض الفيروسي قد ينتقلان.',src:'cdcAll'},
+{s:'توجد لقاحات لبعض أنواع التهاب السحايا.',a:true,e:'توجد لقاحات ضد المكورات السحائية والرئوية وHib وبعض الفيروسات، لكن لا يوجد لقاح يحمي من جميع الأنواع.',src:'who'},
+{s:'التهاب السحايا يصيب الأطفال فقط.',a:false,e:'قد يصيب أي عمر، وإن كان الأطفال دون الخامسة من أكثر الفئات تأثراً.',src:'paho'},
+{s:'يمكن أن يكون التهاب السحايا قاتلاً خلال ساعات.',a:true,e:'التهاب السحايا البكتيري حالة طارئة قد تؤدي إلى الوفاة خلال ساعات دون علاج.',src:'paho'},
+{s:'إذا لم يظهر طفح جلدي فليس التهاب سحايا.',a:false,e:'كثير من الحالات لا يظهر فيها طفح. لا تنتظر الطفح لطلب المساعدة.',src:'cdc'},
+{s:'المضادات الحيوية تعالج التهاب السحايا الفيروسي.',a:false,e:'المضادات الحيوية لا تعالج الفيروسات. لكن الطبيب قد يبدأ بها عند الاشتباه بالبكتيري حتى يتأكد من السبب.',src:'medline'},
+{s:'يمكنني معرفة نوع التهاب السحايا من شدة الأعراض.',a:false,e:'لا يمكن التمييز بين البكتيري والفيروسي من خلال الإحساس بالأعراض؛ الفحوص تحدد السبب.',src:'medline'},
+{s:'التطعيم ضد المكورات السحائية يحميني من كل أنواع التهاب السحايا.',a:false,e:'كل لقاح يحمي من مسببات محددة فقط.',src:'who'},
+{s:'قد يحمل بعض الأشخاص المكورات السحائية في حلوقهم دون أن يمرضوا.',a:true,e:'هؤلاء "حاملون" وقد ينقلون البكتيريا للمخالطين القريبين.',src:'whoMen'}];
+P.myths={t:'الشائعات والحقائق',h:()=>`${head('الشائعات والحقائق','اقرأ العبارة واختر: صحيحة أم خاطئة؟ ثم اطّلع على التفسير ومصدره.')}
+<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:14px"><span class="tag" id="mScore">0 / ${MYTHS.length}</span><div class="tabs" style="margin:0"><button aria-selected="true" id="mOne">بطاقة بطاقة</button><button aria-selected="false" id="mAll">تصفح الكل</button></div></div><div id="mBox" class="qcard"></div></div></section>`,
+init(){let i=0,score=0,done=0;const box=$('#mBox');
+const one=()=>{const m=MYTHS[i];box.innerHTML=`<div class="myth"><div class="face" style="animation:pageIn .45s"><span class="tag">${i+1} من ${MYTHS.length}</span><p class="stmt">«${m.s}»</p><div class="row" id="mBtns"><button class="btn ok" data-v="1" style="background:var(--ok)">صحيحة</button><button class="btn red" data-v="0">خاطئة</button></div><div id="mAns"></div></div></div>`;
+$$('#mBtns button',box).forEach(b=>b.onclick=()=>{const ok=(b.dataset.v=='1')==m.a;done++;track('myth',i);if(ok)score++;$('#mScore').textContent=`${score} / ${MYTHS.length}`;$$('#mBtns button',box).forEach(x=>x.disabled=true);$('#mAns').innerHTML=`<div class="exp"><span class="tag ${m.a?'ok':'red'}">${m.a?'حقيقة':'شائعة'}</span> <b>${ok?'إجابتك صحيحة':'ليست صحيحة'}</b><p style="margin:.5em 0 0">${m.e}</p>${src(m.src)}<div class="row" style="margin-top:10px">${i<MYTHS.length-1?'<button class="btn sm" id="mNext">التالية ←</button>':`<b>انتهيت! نتيجتك ${score} من ${MYTHS.length}</b><button class="btn sm ghost" id="mRe">أعد من البداية</button>`}</div></div>`;const n=$('#mNext');if(n)n.onclick=()=>{i++;one()};const r=$('#mRe');if(r)r.onclick=()=>{i=0;score=0;$('#mScore').textContent=`0 / ${MYTHS.length}`;one()}})};
+const all=()=>{box.innerHTML=MYTHS.map(m=>`<div class="card" style="margin-bottom:10px"><span class="tag ${m.a?'ok':'red'}">${m.a?'حقيقة':'شائعة'}</span><p class="stmt" style="font-family:Readex Pro;margin:8px 0">«${m.s}»</p><p class="note" style="margin:0">${m.e}</p>${src(m.src)}</div>`).join('')};
+$('#mOne').onclick=()=>{$('#mOne').setAttribute('aria-selected',true);$('#mAll').setAttribute('aria-selected',false);one()};$('#mAll').onclick=()=>{$('#mAll').setAttribute('aria-selected',true);$('#mOne').setAttribute('aria-selected',false);all()};one()}};
+
+/* ============ الأسئلة الشائعة ============ */
+const FAQ=[
+{c:'الانتقال',q:'هل التهاب السحايا معدٍ؟',s:'بعض أنواعه فقط.',l:'البكتيري (مثل المكورات السحائية والرئوية) وبعض الفيروسي قد ينتقلان بين الناس، بينما الفطري وغير المعدي لا ينتقلان.',src:'cdcAll'},
+{c:'عام',q:'هل يمكن أن يصيب البالغين؟',s:'نعم، يصيب جميع الأعمار.',l:'الأطفال دون الخامسة من أكثر الفئات تأثراً، لكن المراهقين والبالغين وكبار السن معرضون أيضاً، والمكورات الرئوية والسحائية من أشيع الأسباب البكتيرية لدى البالغين.',src:'who'},
+{c:'العلاج',q:'هل يمكن الشفاء منه؟',s:'نعم، خاصة مع العلاج المبكر.',l:'معظم المصابين بالفيروسي يتعافون تماماً. البكتيري قابل للعلاج بالمضادات الحيوية في المستشفى، لكن التأخير يزيد خطر الوفاة والمضاعفات.',src:'medline'},
+{c:'الوقاية',q:'هل توجد لقاحات؟',s:'نعم، لبعض المسببات فقط.',l:'هناك لقاحات ضد المكورات السحائية (عدة مجموعات) والمكورات الرئوية وHib وبعض الفيروسات. لا يوجد لقاح يغطي جميع الأنواع.',src:'who'},
+{c:'الانتقال',q:'هل ينتقل عن طريق الطعام؟',s:'ليس طريقاً معتاداً للأنواع الشائعة.',l:'المسببات البكتيرية الشائعة تنتقل بالإفرازات التنفسية. بعض الجراثيم النادرة مثل الليستيريا قد تنتقل بالطعام الملوث وتسبب التهاب السحايا، خاصة لدى الحوامل وكبار السن.',src:'cdcBac'},
+{c:'الانتقال',q:'هل ينتقل بالمصافحة؟',s:'لا، ليست طريقة الانتقال المعتادة.',l:'يحتاج الانتقال غالباً إلى مخالطة قريبة ومطوّلة أو تماس مع اللعاب، مثل العيش في البيت نفسه أو مشاركة الأكواب.',src:'who'},
+{c:'العلاج',q:'هل يمكن أن تحدث مضاعفات؟',s:'نعم، خاصة في البكتيري.',l:'من المضاعفات المحتملة فقدان السمع، وصعوبات التعلم، وتلف الدماغ، وبتر الأطراف في بعض حالات تسمم الدم بالمكورات السحائية.',src:'whoAfro'},
+{c:'عام',q:'ما الفرق بين التهاب السحايا والتهاب الدماغ؟',s:'الأول يصيب الأغشية، والثاني يصيب نسيج الدماغ.',l:'التهاب السحايا التهاب في الأغشية المحيطة بالدماغ والحبل الشوكي، أما التهاب الدماغ فهو التهاب في نسيج الدماغ نفسه، وقد يجتمعان.',src:'medline'},
+{c:'ماذا أفعل',q:'ماذا أفعل عند مخالطة شخص مصاب؟',s:'تواصل مع الطبيب أو الجهات الصحية.',l:'إذا كان المصاب بالتهاب سحايا بكتيري وكنت من المخالطين القريبين، فقد تحتاج إلى علاج وقائي تحدده الجهات الصحية. راقب الأعراض واطلب الرعاية فوراً عند ظهورها. لا تأخذ أدوية من تلقاء نفسك.',src:'who'},
+
+{c:'الأعراض',q:'متى تظهر الأعراض بعد التعرض للعدوى؟',s:'في البكتيري غالباً خلال 3 إلى 7 أيام.',l:'تظهر أعراض التهاب السحايا البكتيري عادةً خلال 3 إلى 7 أيام من التعرض، وقد تتطور بعد ظهورها بسرعة كبيرة خلال ساعات. لذلك تُراقب الأعراض بعد أي مخالطة، ويُطلب الطبيب فوراً عند ظهورها.',src:'cdcBac'},
+{c:'الأعراض',q:'هل الصداع وحده يعني التهاب السحايا؟',s:'لا، الصداع عرض شائع جداً لأسباب كثيرة.',l:'الصداع وحده نادراً ما يكون التهاب سحايا. الانتباه يكون للمزيج: صداع شديد غير معتاد مع حمى، أو تيبس الرقبة، أو قيء، أو حساسية للضوء، أو ارتباك. عند وجود هذا المزيج اطلب تقييماً طبياً عاجلاً.',src:'cdc'},
+{c:'الأعراض',q:'ما هو «اختبار الكأس» للطفح الجلدي؟',s:'طريقة لمعرفة إن كان الطفح لا يختفي بالضغط.',l:'يُضغط جانب كأس زجاجي شفاف على الطفح؛ إذا بقيت البقع ظاهرة ولم تبهت تحت الزجاج فقد تكون علامة على تسمم الدم بالمكورات السحائية، وهي حالة طارئة. لكن لا تنتظر ظهور الطفح أو نتيجة الاختبار: كثير من الحالات لا يظهر فيها طفح، والطفح قد يصعب رؤيته على البشرة الداكنة (افحص باطن الكفين والقدمين والجفون).',src:'nhs'},
+{c:'الأعراض',q:'هل يمكن أن تتشابه أعراضه مع الإنفلونزا؟',s:'نعم، قد تبدو البداية كالإنفلونزا.',l:'قد تبدأ بعض الحالات بحمى وتعب وآلام تشبه الإنفلونزا، ثم تتدهور بسرعة. إذا ظهر تيبس الرقبة أو صداع شديد أو نعاس غير طبيعي أو طفح، فهذا ليس مساراً معتاداً للإنفلونزا ويحتاج تقييماً فورياً.',src:'nhs'},
+{c:'الأعراض',q:'هل يكفي إعطاء خافض حرارة والانتظار؟',s:'لا تعتمد عليه عند الاشتباه.',l:'خافض الحرارة قد يخفف الحمى مؤقتاً لكنه لا يعالج سبب الالتهاب، وانخفاض الحرارة لا يعني زوال الخطر. عند الاشتباه بالتهاب السحايا توجّه إلى الطوارئ فوراً.',src:'medline'},
+{c:'عام',q:'من هم الأكثر عرضة للإصابة؟',s:'الأطفال الصغار، وضعاف المناعة، ومن يعيشون في أماكن مزدحمة.',l:'قد يصيب التهاب السحايا أي شخص، لكن الخطر أعلى لدى الرضع والأطفال دون الخامسة، وضعاف المناعة والمتعايشين مع فيروس نقص المناعة، ومن يعيشون أو يتجمعون في أماكن مزدحمة؛ إذ تحدث تفشيات المكورات السحائية أكثر في هذه الظروف.',src:'who'},
+{c:'عام',q:'هل تزيد التجمعات الكبيرة والزيارات الدينية من الخطر؟',s:'الازدحام يرفع خطر انتقال المكورات السحائية.',l:'تحدث تفشيات المكورات السحائية بصورة أكبر في الأماكن المزدحمة التي يكون فيها الناس على تماس قريب. يُنصح قبل التجمعات الكبيرة والسفر للحج والعمرة بمراجعة الجهات الصحية بشأن اللقاحات المطلوبة، والالتزام بآداب السعال وعدم مشاركة الأكواب.',src:'who'},
+{c:'عام',q:'ما الفرق بين المكورات السحائية والمكورات الرئوية؟',s:'نوعان مختلفان من البكتيريا يسببان التهاب السحايا.',l:'المكورات السحائية (Neisseria meningitidis) قادرة على إحداث تفشيات، وقد تسبب تسمم الدم مع طفح لا يختفي بالضغط. المكورات الرئوية (Streptococcus pneumoniae) من أشيع أسباب التهاب السحايا البكتيري لدى البالغين، وتسبب أيضاً ذات الرئة والتهاب الأذن. لكل منهما لقاحات مختلفة.',src:'who'},
+{c:'الانتقال',q:'هل يمكن أن يحمل شخص البكتيريا دون أن يمرض؟',s:'نعم، ويُسمى «حاملاً».',l:'يحمل بعض الناس المكورات السحائية في الأنف والحلق دون أي أعراض، وقد ينقلونها للمخالطين القريبين. لهذا قد تعطي الجهات الصحية علاجاً وقائياً للمخالطين القريبين حتى لو لم تظهر عليهم أعراض.',src:'whoMen'},
+{c:'الانتقال',q:'هل تنتقل العدوى من الأم إلى المولود؟',s:'بعض الأنواع قد تنتقل أثناء الولادة.',l:'المكورات العقدية من المجموعة ب قد تنتقل من الأم إلى المولود عند الولادة وتسبب التهاب السحايا لدى حديثي الولادة. كما أن بعض الجراثيم النادرة مثل الليستيريا قد تصيب الحوامل عبر الطعام الملوث. المتابعة أثناء الحمل مهمة.',src:'who'},
+{c:'الانتقال',q:'هل أصاب بالعدوى إذا جلست مع مصاب في الغرفة نفسها؟',s:'المخالطة العابرة لا تعني الإصابة غالباً.',l:'يحتاج انتقال الأنواع البكتيرية الشائعة غالباً إلى مخالطة قريبة ومطوّلة أو تماس مع اللعاب. الجهات الصحية هي من تحدد من يُعد «مخالطاً قريباً» ويحتاج علاجاً وقائياً. راقب الأعراض واطلب المشورة إن كنت قلقاً.',src:'who'},
+{c:'العلاج',q:'هل يمكن علاج التهاب السحايا في البيت؟',s:'البكتيري يحتاج إلى المستشفى.',l:'التهاب السحايا البكتيري حالة طارئة تحتاج دخول المستشفى وعلاجاً عبر الوريد بأسرع وقت. بعض حالات الفيروسي الخفيفة قد يتعافى أصحابها بالراحة والسوائل، لكن الطبيب وحده يحدد النوع بعد الفحص. لا توجد أعشاب أو وصفات منزلية ثبت أنها تعالجه.',src:'medline'},
+{c:'العلاج',q:'هل التهاب السحايا الفيروسي خطير؟',s:'غالباً أخف، ويتعافى معظم المصابين.',l:'عادةً ما يكون التهاب السحايا الفيروسي أقل خطورة، وتزول الأعراض لدى معظم المصابين خلال أسبوعين دون مضاعفات دائمة. لكنه قد يكون شديداً لدى الرضع وضعاف المناعة، ولا يمكن التفريق بينه وبين البكتيري دون فحص.',src:'medline'},
+{c:'التشخيص',q:'ما هو البزل القطني ولماذا يُجرى؟',s:'أخذ عينة من سائل الظهر لمعرفة سبب الالتهاب.',l:'يأخذ الطبيب عينة صغيرة من السائل الدماغي الشوكي من أسفل الظهر بإبرة رفيعة وبأدوات معقمة، وغالباً مع تخدير موضعي. تحليل السائل هو الفحص الرئيسي لمعرفة إن كان السبب بكتيرياً أو فيروسياً أو فطرياً، وبالتالي اختيار العلاج المناسب.',src:'medline'},
+{c:'التشخيص',q:'هل يمكن تشخيص التهاب السحايا بتحليل دم فقط؟',s:'تحليل الدم يساعد، لكن فحص السائل هو الأساس.',l:'قد يطلب الطبيب تحاليل دم وزرعاً للدم، وأحياناً تصويراً للرأس، لكن تحديد السبب يعتمد أساساً على فحص السائل الدماغي الشوكي. الطبيب يقرر الفحوص المناسبة لكل حالة.',src:'cdcBac'},
+{c:'الوقاية',q:'هل لقاح المكورات السحائية مطلوب للحج والعمرة؟',s:'يُطلب عادةً اللقاح الرباعي (MenACWY).',l:'تشترط السلطات الصحية عادةً لقاح المكورات السحائية الرباعي للمسافرين إلى الحج والعمرة. راجع الجهات الصحية قبل السفر بوقت كافٍ لمعرفة المتطلبات الحالية.',src:'whoMen'},
+{c:'الوقاية',q:'هل أحتاج إلى جرعات معززة من اللقاح؟',s:'يعتمد على اللقاح والعمر والتوصيات.',l:'بعض لقاحات المكورات السحائية والرئوية تحتاج جرعات معززة لفئات معينة، ويختلف ذلك حسب نوع اللقاح والعمر والحالة الصحية والسفر. راجع مركز الرعاية الصحية الأولية أو طبيبك.',src:'who'},
+{c:'ما بعد المرض',q:'هل يمكن أن يسبب التهاب السحايا فقدان السمع؟',s:'نعم، في بعض حالات البكتيري.',l:'قد يعاني 10% إلى 20% من المتعافين من التهاب السحايا البكتيري من آثار مثل فقدان السمع أو صعوبات التعلم أو تلف الدماغ. لذلك يُنصح بفحص السمع بعد التعافي، ومتابعة النمو والتعلم لدى الأطفال.',src:'whoAfro'},
+{c:'ما بعد المرض',q:'متى يعود المتعافي إلى المدرسة أو العمل؟',s:'بحسب تقدير الطبيب المعالج.',l:'يحدد الطبيب موعد العودة حسب نوع الالتهاب وسرعة التعافي. التعب وضعف التركيز قد يستمران فترة بعد الخروج من المستشفى، والعودة التدريجية مع دعم الأسرة والمدرسة تساعد على التعافي.',src:'whoAfro'},
+{c:'ماذا أفعل',q:'ماذا أفعل إذا اشتبهت بإصابة طفلي؟',s:'توجّه إلى الطوارئ فوراً.',l:'لا تنتظر ظهور جميع الأعراض أو الطفح، ولا تعطِ مضادات حيوية في البيت. أخبر الطبيب بالأعراض ووقت بدايتها.',src:'cdc'}];
+P.faq={t:'الأسئلة الشائعة',h:()=>`${head('الأسئلة الشائعة',`${FAQ.length} سؤالاً مع إجابات مختصرة وشرح تفصيلي ومصدر لكل إجابة. ابحث أو صفِّ حسب الموضوع.`)}
+<section class="band"><div class="wrap qcard"><input class="search" id="fq" type="search" placeholder="ابحث، مثلاً: لقاح، مصافحة، أطفال…" aria-label="البحث في الأسئلة"><div class="chips" style="margin:12px 0" id="fc">${['الكل',...new Set(FAQ.map(f=>f.c))].map((c,i)=>`<button aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('')}</div><div id="fl"></div></div></section>`,
+init(){let cat='الكل';const draw=()=>{const q=norm($('#fq').value);const L=FAQ.filter(f=>(cat=='الكل'||f.c==cat)&&(!q||norm(f.q+f.s+f.l).includes(q)));$('#fl').innerHTML=L.length?L.map(f=>`<details class="qa"><summary>${f.q}</summary><p class="short">${f.s}</p><div class="a">${f.l}${src(f.src)}</div></details>`).join(''):'<p class="note">لا توجد نتائج. جرّب كلمة أخرى، أو <a href="#assistant">اسأل المساعد الصحي</a>.</p>'};
+$('#fq').oninput=draw;$$('#fc button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#fc button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()});draw()}};
+
+/* ============ القاموس ============ */
+const GL=[
+['السحايا','Meninges','الأغشية الثلاث التي تحيط بالدماغ والحبل الشوكي وتحميهما.'],
+['التهاب السحايا','Meningitis','التهاب يصيب الأغشية السحائية.'],
+['السائل الدماغي الشوكي','Cerebrospinal Fluid (CSF)','سائل صافٍ يحيط بالدماغ والحبل الشوكي ويحميهما من الصدمات.'],
+['البزل القطني','Lumbar Puncture','إجراء يأخذ فيه الطبيب عينة من السائل الدماغي الشوكي من أسفل الظهر لفحصها.'],
+['المكورات السحائية','Meningococcus','بكتيريا Neisseria meningitidis، قد تسبب التهاب السحايا وتسمم الدم، ولها قدرة على إحداث تفشيات.'],
+['المكورات الرئوية','Pneumococcus','بكتيريا Streptococcus pneumoniae، من أشيع أسباب التهاب السحايا البكتيري.'],
+['التهاب السحايا البكتيري','Bacterial Meningitis','النوع الأخطر، تسببه البكتيريا ويحتاج إلى علاج طارئ.'],
+['التهاب السحايا الفيروسي','Viral Meningitis','نوع تسببه الفيروسات، وغالباً أقل خطورة.'],
+['الأم الجافية','Dura Mater','الطبقة الخارجية المتينة من الأغشية السحائية.'],
+['الأم العنكبوتية','Arachnoid Mater','الطبقة الوسطى الرقيقة من الأغشية السحائية.'],
+['الأم الحنون','Pia Mater','الطبقة الداخلية الملتصقة بسطح الدماغ.'],
+['تسمم الدم','Septicemia','عدوى خطيرة في مجرى الدم، قد ترافق عدوى المكورات السحائية.'],
+['التهاب الدماغ','Encephalitis','التهاب في نسيج الدماغ نفسه.'],
+['الحامل للبكتيريا','Carrier','شخص يحمل البكتيريا في أنفه أو حلقه دون أن يمرض.'],
+['الوقاية الكيميائية','Chemoprophylaxis','مضادات حيوية وقائية تعطى للمخالطين القريبين بقرار طبي.'],
+['رهاب الضوء','Photophobia','انزعاج العينين من الضوء.'],
+['اليافوخ','Fontanelle','المنطقة الطرية أعلى رأس الرضيع.'],
+['اللقاح المقترن','Conjugate Vaccine','نوع من اللقاحات يقوّي استجابة المناعة، خاصة لدى الأطفال الصغار.']];
+const first=s=>{const c=s.replace(/^ال/,'')[0];return c.replace(/[أإآ]/,'ا')};
+/* ============ الاختبار ============ */
+const QZ=[
+{l:1,y:'tf',q:'التهاب السحايا هو التهاب في الأغشية المحيطة بالدماغ والحبل الشوكي.',o:['صح','خطأ'],a:0,e:'هذا هو تعريفه.',s:'who'},
+{l:1,y:'mc',q:'أي مما يلي من الأعراض الشائعة لالتهاب السحايا؟',o:['ألم الأسنان','الحمى والصداع وتيبس الرقبة','حكة العينين','آلام الركبة'],a:1,e:'الحمى والصداع وتيبس الرقبة هي الأعراض الأشيع.',s:'cdc'},
+{l:1,y:'tf',q:'جميع أنواع التهاب السحايا معدية.',o:['صح','خطأ'],a:1,e:'الفطري وغير المعدي لا ينتقلان بين الناس.',s:'cdcAll'},
+{l:1,y:'mc',q:'ماذا تفعل عند الاشتباه بالتهاب السحايا؟',o:['أنتظر حتى الغد','أطلب الرعاية الطبية الطارئة فوراً','أبحث في الإنترنت فقط','آخذ مضاداً حيوياً من الصيدلية'],a:1,e:'التهاب السحايا البكتيري حالة طارئة؛ الرعاية الفورية ضرورية.',s:'cdcBac'},
+{l:1,y:'tf',q:'يمكن أن يصيب التهاب السحايا البالغين.',o:['صح','خطأ'],a:0,e:'يصيب جميع الأعمار.',s:'who'},
+{l:1,y:'mc',q:'كم عدد طبقات الأغشية السحائية؟',o:['طبقة واحدة','طبقتان','ثلاث طبقات','خمس طبقات'],a:2,e:'الأم الجافية والأم العنكبوتية والأم الحنون.',s:'medline'},
+{l:2,y:'mc',q:'أي نوع هو الأخطر عادة؟',o:['الفيروسي','البكتيري','غير المعدي','جميعها متساوية'],a:1,e:'البكتيري قد يؤدي إلى الوفاة خلال ساعات دون علاج.',s:'paho'},
+{l:2,y:'tf',q:'المضادات الحيوية تعالج التهاب السحايا الفيروسي.',o:['صح','خطأ'],a:1,e:'المضادات الحيوية لا تعالج الفيروسات.',s:'medline'},
+{l:2,y:'mc',q:'كيف تنتقل المكورات السحائية عادة؟',o:['لدغ البعوض','إفرازات الحلق والجهاز التنفسي عند المخالطة القريبة','الطعام المطبوخ','الماء النظيف'],a:1,e:'تنتقل عبر اللعاب والإفرازات التنفسية في المخالطة القريبة والمطوّلة.',s:'who'},
+{l:2,y:'tf',q:'غياب الطفح الجلدي يعني أن الشخص ليس مصاباً بالتهاب السحايا.',o:['صح','خطأ'],a:1,e:'كثير من الحالات لا يظهر فيها طفح.',s:'cdc'},
+{l:2,y:'mc',q:'لدى الرضع، أي علامة قد تشير إلى التهاب السحايا؟',o:['انتفاخ اليافوخ وضعف الرضاعة','ظهور الأسنان','كثرة النوم الطبيعي بعد الرضاعة','العطاس مرة واحدة'],a:0,e:'لدى الرضع قد لا يظهر تيبس الرقبة، وتظهر علامات مثل انتفاخ اليافوخ والخمول وضعف الرضاعة.',s:'cdc'},
+{l:2,y:'mc',q:'أي فحص هو الرئيسي لمعرفة سبب التهاب السحايا؟',o:['تحليل البول','البزل القطني لفحص السائل الدماغي الشوكي','قياس الضغط','تخطيط القلب'],a:1,e:'يُحلَّل السائل الدماغي الشوكي لمعرفة إن كان السبب بكتيرياً أو فيروسياً أو فطرياً.',s:'medline'},
+{l:3,y:'mc',q:'أي لقاح يستهدف المجموعات A وC وW وY من المكورات السحائية؟',o:['MenB','MenACWY','BCG','لقاح الإنفلونزا'],a:1,e:'لقاح MenACWY المقترن يستهدف هذه المجموعات الأربع.',s:'whoMen'},
+{l:3,y:'tf',q:'لقاح المكورات السحائية يحمي من التهاب السحايا الفيروسي.',o:['صح','خطأ'],a:1,e:'كل لقاح يحمي من مسببات محددة فقط.',s:'who'},
+{l:3,y:'mc',q:'ما نسبة المتعافين من التهاب السحايا البكتيري الذين قد يعانون آثاراً مثل فقدان السمع أو صعوبات التعلم؟',o:['أقل من 1%','10% إلى 20%','نحو 90%','لا توجد آثار إطلاقاً'],a:1,e:'وفق منظمة الصحة العالمية، 10% إلى 20% من المتعافين.',s:'whoAfro'},
+{l:3,y:'tf',q:'قد يحمل بعض الأشخاص المكورات السحائية في الحلق دون أن يمرضوا.',o:['صح','خطأ'],a:0,e:'هؤلاء "حاملون" وقد ينقلونها للمخالطين.',s:'whoMen'},
+{l:3,y:'mc',q:'التهاب السحايا الفطري ينتقل غالباً عبر:',o:['المصافحة','استنشاق أبواغ الفطر من البيئة','مشاركة الأكواب','التقبيل'],a:1,e:'يحدث بعد استنشاق الأبواغ، ولا ينتقل بين الناس.',s:'cdcAll'},
+{l:3,y:'mc',q:'من يحدد العلاج الوقائي للمخالطين القريبين لمصاب بالتهاب سحايا بكتيري؟',o:['المخالط نفسه','الصيدلي دون وصفة','الطبيب أو الجهات الصحية','الأصدقاء'],a:2,e:'العلاج الوقائي قرار طبي تحدده الجهات الصحية.',s:'who'}];
+const BADGES=[['first','البداية','أكملت أول اختبار'],['good','متقن','حققت 80% أو أكثر'],['full','العلامة الكاملة','أجبت عن كل الأسئلة بشكل صحيح'],['hard','خبير','أكملت المستوى المتقدم'],['three','مثابر','أكملت 3 اختبارات']];
+P.quiz={t:'اختبر معلوماتك',h:()=>`${head('اختبر معلوماتك','أسئلة عشوائية بمستويات مختلفة، مع شرح كل إجابة. النتيجة لقياس معلوماتك فقط، ولا علاقة لها باحتمال الإصابة.')}
+<section class="band"><div class="wrap"><div id="qz" class="qcard"></div></div></section>`,
+init(){const box=$('#qz');let st;
+const prog=()=>store.get('prog',{pts:0,runs:0,b:[]});
+const startScr=()=>{const p=prog();box.innerHTML=`<div class="card" style="animation:pageIn .4s"><h2>اختر المستوى</h2><div class="tabs" id="lv">${[['0','مختلط'],['1','سهل'],['2','متوسط'],['3','متقدم']].map(([v,t],i)=>`<button aria-selected="${!i}" data-v="${v}">${t}</button>`).join('')}</div><button class="btn teal" id="go">ابدأ الاختبار (8 أسئلة)</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><div class="row" style="justify-content:space-between"><h3 style="margin:0">نقاطك: ${p.pts}</h3><span class="note">اختبارات مكتملة: ${p.runs}</span></div><div class="badges" style="margin-top:12px">${BADGES.map(([k,t,d])=>`<div class="badge ${p.b.includes(k)?'got':''}" title="${d}">${p.b.includes(k)?'★':'☆'} ${t}</div>`).join('')}</div><p class="note" style="margin-top:8px">تُحفظ النقاط في متصفحك فقط.</p></div>`;let lv='0';$$('#lv button').forEach(b=>b.onclick=()=>{lv=b.dataset.v;$$('#lv button').forEach(x=>x.setAttribute('aria-selected',x==b))});$('#go').onclick=()=>start(+lv)};
+const start=lv=>{let pool=QZ.filter(q=>!lv||q.l==lv).map(q=>({...q,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,8);st={lv,qs:pool,i:0,ok:0,wrong:[]};ask()};
+const ask=()=>{const q=st.qs[st.i];box.innerHTML=`<div class="card" style="animation:pageIn .4s"><div class="row" style="justify-content:space-between"><span class="tag">${q.y=='tf'?'صح أو خطأ':'اختيار من متعدد'} · ${['','سهل','متوسط','متقدم'][q.l]}</span><span class="note">السؤال ${st.i+1} من ${st.qs.length}</span></div><div class="meter" style="margin:12px 0"><i style="width:${st.i/st.qs.length*100}%"></i></div><h3 style="font-size:20px;margin:16px 0">${q.q}</h3><div id="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div><div id="ex"></div></div>`;
+$$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k==q.a;if(ok)st.ok++;else st.wrong.push({q,k});$$('.opt',box).forEach(x=>{x.disabled=true;if(+x.dataset.k==q.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');$('#ex').innerHTML=`<div class="exp"><b>${ok?'إجابة صحيحة!':'إجابة غير صحيحة.'}</b> ${q.e}${src(q.s)}</div><button class="btn" id="nx" style="margin-top:14px">${st.i<st.qs.length-1?'السؤال التالي ←':'عرض النتيجة'}</button>`;$('#nx').onclick=()=>{st.i++;st.i<st.qs.length?ask():end()};$('#nx').focus()})};
+const end=()=>{const n=st.qs.length,pct=Math.round(st.ok/n*100),p=prog(),nb=[];p.pts+=st.ok*10+(pct==100?20:0);p.runs++;const add=k=>{if(!p.b.includes(k)){p.b.push(k);nb.push(k)}};add('first');if(pct>=80)add('good');if(pct==100)add('full');if(st.lv==3)add('hard');if(p.runs>=3)add('three');store.set('prog',p);track('quiz',['mix','easy','mid','hard'][st.lv],pct);
+box.innerHTML=`<div class="card" style="animation:pageIn .5s;text-align:center"><h2>نتيجتك ${st.ok} من ${n}</h2><div class="meter" style="max-width:360px;margin:10px auto"><i style="width:${pct}%"></i></div><p class="lead" style="margin:10px auto">${pct>=80?'ممتاز! معلوماتك قوية.':pct>=50?'جيد. راجع الأسئلة أدناه لتقوية معلوماتك.':'بداية جيدة. تصفح أقسام المنصة ثم أعد المحاولة.'}</p><p>+${st.ok*10+(pct==100?20:0)} نقطة · مجموعك ${p.pts}</p>${nb.length?`<div class="badges" style="justify-content:center">${nb.map(k=>`<div class="badge got">★ ${BADGES.find(b=>b[0]==k)[1]}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="again">أعد الاختبار</button><button class="btn ghost" id="share">انسخ النتيجة للمشاركة</button><button class="btn ghost" id="home2">تغيير المستوى</button></div></div>
+${st.wrong.length?`<h3 style="margin-top:24px">الأسئلة التي أخطأت فيها</h3>${st.wrong.map(w=>`<div class="card" style="margin-bottom:10px"><b>${w.q.q}</b><p class="note" style="margin:.4em 0">إجابتك: ${w.q.o[w.k]} · الصحيحة: <b style="color:var(--ok)">${w.q.o[w.q.a]}</b></p><p style="margin:0">${w.q.e}</p>${src(w.q.s)}</div>`).join('')}`:''}`;
+$('#again').onclick=()=>start(st.lv);$('#home2').onclick=startScr;$('#share').onclick=async()=>{const t=`حصلت على ${st.ok} من ${n} في اختبار التوعية بالتهاب السحايا على منصة ${CONFIG.name}. اختبر معلوماتك أنت أيضاً!`;try{await navigator.clipboard.writeText(t);toast('تم نسخ النتيجة')}catch(e){toast(t)}}};
+startScr()}};
+
+/* ============ المساعد الصحي (استرجاع من قاعدة معرفة مراجَعة) ============ */
+function norm(s){return String(s).toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ـ/g,'').replace(/گ/g,'ك').replace(/چ/g,'ج').replace(/پ/g,'ب').replace(/ڤ/g,'ف')}
+const KB=[
+{m:'verify',v:'false',k:['مصافح','سلام باليد','handshake','shaking hands','ايد','بالايد'],a:'التهاب السحايا لا ينتقل عادةً بالمصافحة العابرة. المسببات البكتيرية الشائعة تنتقل عبر إفرازات الحلق والجهاز التنفسي (اللعاب، السعال، العطاس) في المخالطة القريبة والمطوّلة. غسل اليدين يبقى عادة صحية مفيدة.',s:['who']},
+{m:'verify',v:'false',k:['جميع انواع','كل انواع','كلها معديه','كله معدي','all types','all meningitis contagious','كل الانواع'],a:'ليست جميع الأنواع معدية. البكتيري وبعض الفيروسي قد ينتقلان بين الناس، أما الفطري وغير المعدي فلا ينتقلان.',s:['cdcAll']},
+{m:'verify',v:'true',k:['توجد لقاحات','اكو لقاح','اكو تلقيح','لقاحات لبعض','vaccines exist','vaccine for some'],a:'صحيح. توجد لقاحات ضد المكورات السحائية والرئوية والمستدمية النزلية (Hib) وبعض الفيروسات، لكن لا يوجد لقاح واحد يحمي من جميع الأنواع.',s:['who']},
+{m:'verify',v:'false',k:['الاطفال فقط','بس الاطفال','بس الجهال','children only','only children','بس الصغار'],a:'غير صحيح. قد يصيب التهاب السحايا أي عمر، وإن كان الأطفال دون الخامسة من أكثر الفئات تأثراً.',s:['paho','who']},
+{m:'verify',v:'partial',k:['ينتقل بالهواء','بالهوا','عبر الهواء','airborne','through the air'],a:'صحيح جزئياً ويحتاج إلى توضيح. البكتيريا الشائعة تنتقل عبر الرذاذ والإفرازات التنفسية عند المخالطة القريبة والمطوّلة، وليس عبر الهواء لمسافات بعيدة أو بمجرد المرور قرب شخص.',s:['who','whoMen']},
+{m:'verify',v:'false',k:['الطعام','الاكل','food','ماكولات'],a:'ليس طريقاً معتاداً للأنواع الشائعة. لكن بعض الجراثيم النادرة مثل الليستيريا قد تنتقل بالطعام الملوث وتسبب التهاب السحايا، خاصة لدى الحوامل وكبار السن.',s:['cdcBac']},
+{m:'verify',v:'false',k:['لقاح واحد','يحمي من كل','يحمي من جميع','one vaccine','protects against all'],a:'غير صحيح. كل لقاح يحمي من مسبب أو مجموعة مسببات محددة فقط. لا يوجد لقاح يحمي من جميع أنواع التهاب السحايا.',s:['who']},
+{m:'verify',v:'false',k:['بدون طفح','ماكو طفح','ما فيه طفح','no rash','لا يوجد طفح'],a:'غياب الطفح لا يعني عدم الإصابة. كثير من الحالات لا يظهر فيها طفح، فلا تنتظره لطلب المساعدة.',s:['cdc']},
+{m:'verify',v:'false',k:['مضاد حيوي يعالج الفيروسي','antibiotics viral','المضادات تعالج الفيروس'],a:'المضادات الحيوية لا تعالج الفيروسات. الطبيب وحده يحدد العلاج بعد الفحص.',s:['medline']},
+{m:'verify',v:'true',k:['يشفى','الشفاء','يطيب','curable','recover'],a:'صحيح في كثير من الحالات. معظم المصابين بالفيروسي يتعافون تماماً، والبكتيري قابل للعلاج في المستشفى، لكن التأخير يزيد خطر الوفاة والمضاعفات.',s:['medline','who']},
+{m:'verify',v:'unknown',k:['اعشاب','عسل','حبه السوداء','علاج شعبي','herbal','honey','وصفه شعبيه'],a:'لا تتوفر معلومات موثوقة تدعم علاج التهاب السحايا بالأعشاب أو الوصفات الشعبية. الاعتماد عليها قد يؤخر العلاج الطارئ؛ راجع الطبيب فوراً عند الاشتباه.',s:['who']},
+{m:'verify',v:'true',k:['حامل للبكتيريا','حاملين','carrier','يحمل البكتيريا'],a:'صحيح. بعض الأشخاص يحملون المكورات السحائية في الأنف والحلق دون أن يمرضوا، وقد ينقلونها للمخالطين القريبين.',s:['whoMen']},
+{m:'verify',v:'true',k:['قاتل','يموت','ساعات','deadly','fatal'],a:'صحيح. التهاب السحايا البكتيري حالة طارئة قد تؤدي إلى الوفاة خلال ساعات دون علاج، لذلك يجب طلب الرعاية فوراً عند الاشتباه.',s:['paho']},
+{m:'symptom',k:['صداع','راس','راسي','يوجعني راسي','headache'],a:'الصداع الشديد من الأعراض الشائعة لالتهاب السحايا، لكنه عرض شائع جداً لأسباب كثيرة أخرى. المهم هو العلامات المصاحبة: الحمى، تيبس الرقبة، القيء، الحساسية للضوء، الارتباك، أو الطفح. إذا كان الصداع شديداً وغير معتاد مع أي من هذه العلامات، فاطلب تقييماً طبياً عاجلاً.',s:['cdc']},
+{m:'symptom',k:['حمى','حراره','صخونه','سخونه','fever'],a:'الحمى من الأعراض الشائعة، لكنها وحدها لا تعني التهاب السحايا. انتبه إذا رافقها صداع شديد، تيبس الرقبة، قيء، نعاس شديد، أو طفح. لدى الرضع قد تظهر انخفاضاً في الحرارة أو خمولاً بدلاً من الحمى.',s:['cdc']},
+{m:'symptom',k:['رقبه','رقبتي','تيبس','stiff neck','neck'],a:'تيبس الرقبة (صعوبة أو ألم عند خفض الذقن نحو الصدر) من العلامات المعروفة لالتهاب السحايا، خاصة إذا رافقته حمى وصداع. هذا المزيج يستدعي تقييماً طبياً عاجلاً. قد لا يظهر هذا العرض لدى الرضع.',s:['cdc','who']},
+{m:'symptom',k:['ضوء','الضو','عيوني','photophobia','light'],a:'الحساسية للضوء من الأعراض المعروفة لالتهاب السحايا، وتظهر أيضاً مع الصداع النصفي وحالات أخرى. إذا رافقتها حمى أو تيبس الرقبة أو صداع شديد غير معتاد، فاطلب تقييماً طبياً.',s:['cdc']},
+{m:'symptom',k:['قيء','استفراغ','ترجيع','غثيان','vomit','nausea'],a:'الغثيان والقيء قد يرافقان التهاب السحايا، خاصة مع الحمى والصداع. القيء المتكرر مع حمى، أو لدى رضيع خامل، يستدعي مراجعة الطبيب بسرعة.',s:['cdc']},
+{m:'symptom',k:['رضيع','طفل','الجاهل','ابني','بنتي','baby','infant','يافوخ','رضاعه'],a:'لدى الرضع قد لا تظهر الأعراض المعتادة مثل تيبس الرقبة. انتبه إلى: الحمى أو انخفاض الحرارة، الخمول، التهيج أو البكاء الحاد، ضعف الرضاعة أو رفضها، القيء، وانتفاخ اليافوخ. إذا لاحظت هذه العلامات فتوجّه إلى الطوارئ.',s:['cdc']},
+{m:'action',k:['شخص','تشخص','عائلتي','اهلي','اخوي','family member','diagnosed','مصاب ببيتنا','بالبيت'],a:'إذا شُخّص أحد أفراد العائلة بالتهاب السحايا: (1) اسأل الفريق الطبي عن نوعه؛ لأن الإجراءات تختلف بين البكتيري والفيروسي. (2) في الحالات البكتيرية، تحدد الجهات الصحية المخالطين القريبين الذين يحتاجون علاجاً وقائياً؛ اتبع تعليماتها ولا تأخذ أدوية من تلقاء نفسك. (3) راقب أي أعراض لدى أفراد البيت واطلب الرعاية فوراً عند ظهورها. (4) احرص على غسل اليدين وعدم مشاركة الأكواب والأدوات.',s:['who']},
+{m:'action',k:['خالطت','مخالط','اختلطت','قعدت ويا','contact','exposed','كنت مع'],a:'إذا خالطت شخصاً مصاباً: تواصل مع طبيبك أو مركز الرعاية الصحية وأخبرهم بنوع المخالطة ومدتها. قد تحتاج إلى علاج وقائي إذا كان المصاب بالتهاب سحايا بكتيري وكنت من المخالطين القريبين، وهذا قرار طبي. راقب الأعراض في الأيام التالية، واطلب الرعاية الطارئة فوراً عند ظهور حمى أو صداع شديد أو تيبس الرقبة أو طفح.',s:['who','cdcBac']},
+{m:'action',k:['اشتباه','اشتبه','اشك','شاك','suspect','ماذا افعل','شسوي','شنو اسوي'],a:'عند الاشتباه بالتهاب السحايا: توجّه فوراً إلى أقرب قسم طوارئ أو اتصل بالإسعاف. لا تنتظر ظهور جميع الأعراض أو الطفح، ولا تعطِ أدوية في البيت قبل الفحص. أخبر الطبيب بوقت بداية الأعراض وبأي مخالطة أو سفر.',s:['cdcBac','medline']},
+{m:'action',k:['لقاح','لقاحات','تلقيح','تطعيم','vaccine','جرعات اللقاح'],a:'اللقاحات المرتبطة بالتهاب السحايا تشمل: لقاحات المكورات السحائية (MenACWY وMenB)، ولقاحات المكورات الرئوية، ولقاح Hib للرضع، ولقاحات فيروسية مثل الحصبة والنكاف. اللقاح المناسب يعتمد على العمر والحالة الصحية والسفر. راجع مركز الرعاية الصحية الأولية للاطلاع على جدول التطعيم الوطني المعتمد في العراق.',s:['who','whoMen']},
+{m:'action',k:['حج','عمره','سفر','زياره','مسافر','hajj','umrah','travel','الاربعين','زيارات'],a:'للمسافرين إلى الحج والعمرة يُطلب عادة لقاح المكورات السحائية الرباعي (MenACWY) قبل السفر. التجمعات الكبيرة والأماكن المزدحمة ترفع خطر انتقال المكورات السحائية. راجع الجهات الصحية قبل السفر بوقت كافٍ لمعرفة المتطلبات الحالية.',s:['who','whoMen']},
+{m:'action',k:['مدرسه','صف','الدوام','school','جامعه','روضه'],a:'إذا سُجّلت حالة في مدرسة أو جامعة: تتولى الجهات الصحية تحديد المخالطين القريبين واتخاذ الإجراءات. لا داعي للذعر؛ معظم الطلاب ليسوا مخالطين قريبين. اتبع تعليمات الجهات الصحية، وراقب الأعراض، واطلب الرعاية فوراً عند ظهورها.',s:['who']},
+{m:'action',k:['بعد الشفاء','بعد التعافي','متابعه','سمع','after recovery'],a:'بعد التعافي، التزم بمواعيد المتابعة. يُنصح عادة بفحص السمع بعد التهاب السحايا البكتيري، ومتابعة التعلم والنمو لدى الأطفال. التأهيل والدعم النفسي متاحان عند الحاجة.',s:['whoAfro']},
+{m:'verify',k:['ما هو التهاب السحايا','ما هي السحايا','شنو التهاب السحايا','شنو هو التهاب السحايا','what is meningitis','تعريف التهاب السحايا'],v:'true',a:'التهاب السحايا هو التهاب في الأغشية الثلاث التي تحيط بالدماغ والحبل الشوكي. أشيع أسبابه العدوى الفيروسية والبكتيرية، والبكتيري أخطرها ويُعد حالة طارئة.',s:['who'],nv:1},
+{m:'verify',k:['الفرق','التهاب الدماغ','encephalitis'],v:'true',a:'التهاب السحايا يصيب الأغشية المحيطة بالدماغ والحبل الشوكي، أما التهاب الدماغ فيصيب نسيج الدماغ نفسه. قد يجتمعان، وكلاهما يحتاج إلى تقييم طبي عاجل.',s:['medline'],nv:1}];
+const EMK=['طفح','بقع','نقاط حمر','تشنج','نوبه','فقدان الوعي','فاقد الوعي','غايب عن الوعي','ما يصحى','ميكعد','ما يگعد','نعسان كلش','غيبوبه','خامل','يافوخ','ارتباك','مخربط','يخربط','seizure','unconscious','rash','purple spots','confused','drowsy'];
+const MEDK=['جرعه','كم حبه','اي دواء','شنو دواء','dose','dosage','which antibiotic','اوصف','وصفه طبيه','ابره'];
+const DXK=['هل انا مصاب','عندي التهاب السحايا','آني مصاب','اني مصاب','do i have','am i infected','مصاب لو لا','هل ابني مصاب','شخصلي'];
+const VL={true:['صحيحة','ok'],false:['خاطئة','red'],partial:['صحيحة جزئياً وتحتاج إلى توضيح','amb'],unknown:['لا تتوفر معلومات موثوقة كافية للحكم عليها','']};
+function answer(text,mode){const t=norm(text),has=a=>a.some(k=>t.includes(norm(k)));const out=[];
+if(has(EMK))out.push({em:1,a:'بعض ما ذكرته قد يكون علامة خطر (مثل الطفح الذي لا يختفي بالضغط، أو التشنجات، أو الارتباك، أو صعوبة الإيقاظ، أو خمول الرضيع). <b>اطلب الرعاية الطبية الطارئة فوراً</b>: توجّه إلى أقرب قسم طوارئ أو اتصل بالإسعاف. لا تنتظر ظهور أعراض أخرى.',s:['cdcBac']});
+if(has(MEDK))return [...out,{a:'لا أستطيع وصف أدوية أو تحديد جرعات. علاج التهاب السحايا يحدده الطبيب بعد الفحص، وغالباً في المستشفى. لا تأخذ مضادات حيوية من تلقاء نفسك، فقد يؤخر ذلك التشخيص الصحيح.',s:['medline']}];
+if(has(DXK))out.push({dx:1,a:'لا أستطيع تشخيص الحالة أو تأكيد الإصابة أو نفيها، ولا يمكن استبعاد المرض بغياب بعض الأعراض. إذا كانت لديك أو لدى من تسأل عنه أعراض مثل الحمى مع صداع شديد أو تيبس الرقبة، فاطلب تقييماً طبياً عاجلاً.',s:['cdc']});
+let best=null,bs=0;KB.forEach(e=>{let sc=0;e.k.forEach(k=>{if(t.includes(norm(k)))sc+=1+norm(k).length/12});if(sc&&e.m==mode)sc+=.8;if(sc>bs){bs=sc;best=e}});
+if(best)out.push(best);
+if(!out.length||(out.length==1&&out[0].em&&!best))out.push({v:mode=='verify'?'unknown':null,a:'لم أجد إجابة موثوقة لهذا السؤال في قاعدة المعلومات المراجَعة، ولن أخمّن. جرّب صياغة أخرى، أو تصفح <a href="#faq">الأسئلة الشائعة</a>، أو اسأل طبيبك.',s:[]});
+return out}
+P.assistant={t:'المساعد الصحي',h:()=>`${head('المساعد الصحي','اكتب بالفصحى أو باللهجة العراقية أو بالإنجليزية. يجيب من قاعدة معلومات طبية مراجَعة ويذكر مصدره. لا يشخّص ولا يصف أدوية.')}
+<section class="band"><div class="wrap" style="max-width:900px">
+<div class="chat"><div class="tabs" role="tablist" id="modes"><button role="tab" aria-selected="true" data-m="verify">تحقق من معلومة</button><button role="tab" aria-selected="false" data-m="symptom">اسأل عن عرض</button><button role="tab" aria-selected="false" data-m="action">ماذا أفعل؟</button></div>
+<div class="log" id="log" aria-live="polite"></div>
+<form class="composer" id="cf"><input id="ci" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا…" aria-label="سؤالك"><button class="btn" type="submit">إرسال</button></form></div>
+<label class="row" id="aiRow" data-needs="ai" hidden style="gap:8px;margin-top:12px;font-size:14.5px"><input type="checkbox" id="aiOn" checked style="width:20px;height:20px"> إجابات بالذكاء الاصطناعي مقيّدة بقاعدة المعرفة المراجَعة (عند إيقافها يعمل المساعد بالاسترجاع المباشر)</label><div class="chips" id="sugg" style="margin-top:12px"></div>
+<p class="note" style="margin-top:14px">يسترجع المساعد المقاطع ذات الصلة من قاعدة معرفة مراجَعة، ثم يصوغ نموذج Claude الإجابة منها فقط مع ذكر المصدر، وإن لم يجد إجابة موثوقة يصرّح بذلك. لا نحفظ محادثاتك، ولا تكتب معلومات شخصية أو صحية تعرّف بك.</p>
+</div></section>`,
+init(){let mode='verify';const log=$('#log');const SG={verify:['التهاب السحايا ينتقل عن طريق المصافحة','جميع أنواع التهاب السحايا معدية','توجد لقاحات لبعض أنواع التهاب السحايا','التهاب السحايا يصيب الأطفال فقط','العسل يعالج السحايا'],symptom:['راسي يوجعني كلش وعندي صخونة','ما علاقة تيبس الرقبة بالتهاب السحايا؟','What are the symptoms in babies?','عندي حساسية من الضوء'],action:['أحد أفراد عائلتي شُخّص بالتهاب السحايا','خالطت شخصاً مصاباً','شنو اسوي إذا اشتبهت؟','أريد معرفة اللقاحات المناسبة','رايح عمرة شنو احتاج؟']};
+const sugg=()=>{$('#sugg').innerHTML=SG[mode].map(s=>`<button>${esc(s)}</button>`).join('');$$('#sugg button').forEach(b=>b.onclick=()=>send(b.textContent))};
+const add=(cls,html)=>{const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const bub=r=>{const v=r.v&&mode=='verify'&&!r.nv?VL[r.v]:null;add('b'+(r.em?' em':''),`${v?`<span class="tag ${v[1]}">التصنيف: ${v[0]}</span><br>`:''}${r.ai?'<span class="tag" style="margin-bottom:6px">إجابة بالذكاء الاصطناعي من قاعدة المعرفة</span><br>':''}${r.a}<div class="meta">${r.s.length?'المصدر: '+src(...r.s)+'<br>':''}تاريخ مراجعة المحتوى: ${CONFIG.reviewed} · معلومات تثقيفية وليست تشخيصاً</div>`)};
+const topicName=id=>{if(!id)return 'بلا تطابق';if(id.startsWith('kb'))return KB[+id.slice(2)]?.k[0]||id;if(id.startsWith('faq'))return (FAQ[+id.slice(3)]?.q||id).slice(0,40);if(id.startsWith('myth'))return (MYTHS[+id.slice(4)]?.s||id).slice(0,40);return id};
+let busy=false;
+const send=async txt=>{txt=txt.trim();if(!txt||busy)return;busy=true;add('u',esc(txt));$('#ci').value='';const ty=add('b','<span class="typing" aria-label="يكتب"><span></span><span></span><span></span></span>');
+ const local=answer(txt,mode);const tn=normT=>MEDK.some(k=>normT.includes(norm(k)));const useAI=APP.ai&&$('#aiOn')?.checked&&!tn(norm(txt));
+ let done=false;
+ if(useAI){try{const r=await aiAnswer(txt,mode);if(r){ty.remove();done=true;const em=local.filter(x=>x.em);em.forEach(bub);if(r.emergency&&!em.length)bub({em:1,a:'بعض ما ذكرته قد يكون علامة خطر. <b>اطلب الرعاية الطبية الطارئة فوراً</b>، ولا تنتظر ظهور أعراض أخرى.',s:['cdcBac']});
+   if(local.some(x=>x.dx))bub(local.find(x=>x.dx));
+   if(r.found)bub({ai:1,v:r.verdict,a:esc(r.answer),s:r.sources});else bub({v:mode=='verify'?'unknown':null,a:'لم أجد إجابة موثوقة لهذا السؤال في قاعدة المعرفة المراجَعة، ولن أخمّن. جرّب صياغة أخرى أو اسأل طبيبك.',s:[]});track('ai',topicName(r.topic))}}catch(e){if(e&&e.code=='not_granted'){APP.ai=null;const t=$('#aiRow');if(t)t.hidden=true}}}
+ if(!done){await new Promise(r=>setTimeout(r,450));ty.remove();local.forEach(bub);track('ai',topicName(retrieve(txt)[0]?.id))}
+ busy=false};
+add('b',`مرحباً! أنا المساعد الصحي لمنصة ${CONFIG.name}. اختر نمطاً من الأعلى ثم اكتب سؤالك.<div class="meta">عند وجود أعراض خطيرة، لا تنتظر الرد: اطلب الرعاية الطارئة فوراً.</div>`);
+$$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$('#modes button').forEach(x=>x.setAttribute('aria-selected',x==b));sugg()});
+$('#cf').onsubmit=e=>{e.preventDefault();send($('#ci').value)};sugg()}};
+
+P.sources={t:'المصادر الطبية',h:()=>`${head('المصادر الطبية والمراجع','كل معلومة في المنصة مرتبطة بأحد هذه المصادر. لا نستخدم مراجع وهمية.')}
+<section class="band"><div class="wrap"><div class="card" style="padding:6px 14px"><table class="t stack"><thead><tr><th>المصدر</th><th>الجهة</th><th>تاريخ النشر</th><th>آخر مراجعة</th></tr></thead><tbody>${Object.values(S).map(x=>`<tr><td><a href="${x.u}" target="_blank" rel="noopener">${x.n}</a></td><td>${x.s}</td><td>${x.d||'غير مذكور'}</td><td>${CONFIG.reviewed}</td></tr>`).join('')}</tbody></table></div>
+<p class="note" style="margin-top:12px">المعلومات المتعلقة بالتطعيمات والعلاج والتوصيات تُراجَع دورياً وتُحدَّث عند صدور توصيات جديدة.</p></div></section>`};
+
+P.privacy={t:'الخصوصية وإخلاء المسؤولية',h:()=>`${head('سياسة الخصوصية وإخلاء المسؤولية','نوضح هنا حدود المنصة وكيف نتعامل مع بياناتك.')}
+<section class="band"><div class="wrap g2" style="align-items:start"><div class="card rv"><h2>إخلاء المسؤولية الطبية</h2><ul class="clean ticks"><li>تقدم المنصة معلومات تثقيفية فقط.</li><li>لا تمثل بديلاً عن الاستشارة الطبية.</li><li>لا تُستخدم لتشخيص التهاب السحايا أو استبعاده.</li><li>لا ينبغي تأخير الرعاية الطبية بسبب استخدام المنصة.</li><li>المساعد الصحي لا يشخّص ولا يصف أدوية أو جرعات.</li></ul></div>
+<div class="card rv"><h2>الخصوصية</h2><ul class="clean ticks"><li>لا نطلب تسجيل الدخول ولا نجمع بيانات صحية شخصية.</li><li>نقاط الاختبار والوضع الفاتح/الداكن تُحفظ في متصفحك فقط.</li><li>أسئلة «اسأل الطبيب» تُحفظ دون اسم أو هوية المرسل، وتُراجع قبل النشر، ونمنع إرسال الأرقام والبريد.</li><li>الإحصائيات مجمّعة: نوع الحدث والصفحة والوقت فقط، دون هوية الزائر.</li><li>نصوص محادثات المساعد لا تُحفظ؛ نسجّل الموضوع العام فقط لمعرفة أكثر الأسئلة شيوعاً.</li></ul></div></div></section>`};
+
+/* ============ البيانات المشتركة والصلاحيات (db / user / sample / downloads) ============ */
+const STATS=[];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DEF={myths:clone(MYTHS),faq:clone(FAQ),quiz:clone(QZ),stats:[]};
+const LIVEARR={myths:MYTHS,faq:FAQ,quiz:QZ,stats:STATS};
+const ROLE_N={admin:'مدير رئيسي',editor:'محرر محتوى',reviewer:'مراجع طبي'};
+const APP={db:null,user:null,uid:null,owner:false,canEdit:false,role:null,roles:{},ai:null,dl:null,trackOK:true,ready:false,live:{}};
+let readyRes;APP.readyP=new Promise(r=>readyRes=r);
+const fmtD=t=>{try{return new Date(t).toLocaleDateString('ar-IQ',{year:'numeric',month:'long',day:'numeric'})}catch(e){return ''}};
+const safeUrl=u=>typeof u=='string'&&/^https:\/\//.test(u)?u:'';
+function sanitizeItem(coll,it){const o={};for(const k in it){const v=it[k];if(typeof v=='string')o[k]=esc(v).slice(0,2000);else if(typeof v=='number'||typeof v=='boolean')o[k]=v;else if(Array.isArray(v))o[k]=v.slice(0,8).map(x=>esc(String(x)).slice(0,300))}
+if(coll=='myths'){o.a=!!it.a;if(!S[o.src])o.src='who'}if(coll=='faq'&&!S[o.src])o.src='who';if(coll=='quiz'){if(!S[o.s])o.s='who';o.l=Math.min(3,Math.max(1,+it.l||1));o.a=+it.a||0;if(!Array.isArray(o.o))o.o=['صح','خطأ']}
+if(coll=='stats')o.url=safeUrl(it.url);return o}
+function applyLive(coll,items){const arr=LIVEARR[coll];if(!arr)return;const src=Array.isArray(items)&&items.length?items:(coll=='stats'?[]:DEF[coll]);arr.splice(0,arr.length,...src.map(it=>Array.isArray(items)&&items.length?sanitizeItem(coll,it):clone(it)))}
+async function initPlatform(){
+ if(!window.claude||!claude.use){APP.ready=true;readyRes();return}
+ const [u,db,ai,dl]=await Promise.all([claude.use('user').catch(()=>null),claude.use('db').catch(()=>null),claude.use('sample').catch(()=>null),claude.use('downloads').catch(()=>null)]);
+ APP.user=u;APP.db=db;APP.ai=ai;APP.dl=dl;
+ if(u){try{APP.uid=await u.id()}catch(e){}try{APP.owner=!!(await u.isOwner())}catch(e){}try{APP.canEdit=!!(await u.canEdit())}catch(e){}}
+ if(db){
+  try{db.doc('config/roles').onSnapshot(s=>{APP.roles=(s.exists&&s.data().roles)||{};setRole()},()=>{})}catch(e){}
+  try{db.collection('live').onSnapshot(q=>{q.docs.forEach(d=>{const it=d.data()?.items;APP.live[d.id]=d.data();applyLive(d.id,it)});
+    q.docChanges().forEach(c=>{if(c.type=='removed'){delete APP.live[c.doc.id];applyLive(c.doc.id,null)}});
+    const r=(location.hash.slice(1)||'home');if(['myths','faq','data'].includes(r))render(r)},()=>{})}catch(e){}
+ }
+ setRole();APP.ready=true;readyRes();
+ if(APP.canEdit&&!MORE.find(m=>m[0]=='admin')){MORE.push(['admin','لوحة الإدارة']);const r=(location.hash.slice(1)||'home');$('#dnav').innerHTML=navHTML([...NAV,...MORE],r)}
+ $$('[data-needs]').forEach(e=>e.hidden=!APP[e.dataset.needs]);
+ const r=(location.hash.slice(1)||'home');if(['assistant','library','admin'].includes(r))render(r);
+ track('view',r)}
+function setRole(){APP.role=APP.owner?'admin':(APP.roles[APP.uid]||(APP.canEdit?'editor':null))}
+const can=k=>({draft:['admin','editor','reviewer'],publish:['admin','reviewer'],roles:['admin'],restore:['admin']}[k]||[]).includes(APP.role);
+const seen=new Set();
+function track(t,k,v){if(!APP.db||!APP.trackOK)return;if(t=='view'){if(seen.has(k))return;seen.add(k)}
+ APP.db.collection('events').add({t,k:String(k??'').slice(0,60),v:v??null,at:Date.now()}).catch(()=>{APP.trackOK=false})}
+function logAct(action,target){if(!APP.db)return;APP.db.collection('log').add({by:APP.uid||'',action,target,at:Date.now()}).catch(()=>{})}
+async function saveFile(name,blob){if(!APP.dl){toast('التنزيل غير متاح في هذا العرض');return}try{await APP.dl.save({filename:name,data:blob});track('dl',name)}catch(e){toast('لم يكتمل التنزيل')}}
+
+/* ============ مساعد الذكاء الاصطناعي (RAG على قاعدة المعرفة المراجعة) ============ */
+function retrieve(text){const t=norm(text);const words=t.split(/\s+/).filter(w=>w.length>2);const P=[];
+ const add=(id,body,src,kw)=>{const b=norm(body+' '+(kw||''));let sc=0;words.forEach(w=>{if(b.includes(w))sc+=1});(kw||'').split('|').forEach(k=>{if(k&&t.includes(norm(k)))sc+=2});if(sc)P.push({id,body:body.replace(/<[^>]+>/g,''),src,sc})};
+ KB.forEach((e,i)=>add('kb'+i,e.a,e.s[0],e.k.join('|')));FAQ.forEach((f,i)=>add('faq'+i,f.q+' '+f.l,f.src));MYTHS.forEach((m,i)=>add('myth'+i,`«${m.s}» — ${m.a?'حقيقة':'شائعة'}: ${m.e}`,m.src));
+ TYPES.forEach(x=>add('type-'+x.k,`التهاب السحايا ${x.t}: السبب: ${x.cause} الانتقال: ${x.spread} الخطورة: ${x.severity} العلاج: ${x.treat} الوقاية: ${x.prev}`,x.s[0]));
+ SYM.forEach(x=>add('sym-'+x.id,`${x.t}: ${x.d}`,'cdc'));GL.forEach((g,i)=>add('gl'+i,`${g[0]} (${g[1]}): ${g[2]}`,'medline'));
+ VAX.forEach((x,i)=>add('vax'+i,`${x.n}: يستهدف ${x.t}. ${x.w}`,'who'));
+ return P.sort((a,b)=>b.sc-a.sc).slice(0,7)}
+async function aiAnswer(text,mode){const ps=retrieve(text);if(!ps.length)return null;
+ const ML={verify:'تحقق من معلومة',symptom:'اسأل عن عرض',action:'ماذا أفعل؟'}[mode];
+ const prompt=`أنت المساعد الصحي لمنصة «وعي صحي» للتوعية بالتهاب السحايا. القواعد الإلزامية:
+1) أجب فقط اعتماداً على المقاطع المرفقة. إن لم تكفِ للإجابة اجعل found=false ولا تخمّن.
+2) لا تشخّص، ولا تؤكد أو تنفي إصابة أحد، ولا تذكر أسماء أدوية أو جرعات، ولا تنصح بتأخير الرعاية الطبية.
+3) لا تستنتج عدم الإصابة من غياب بعض الأعراض.
+4) إذا ذُكرت علامة خطر (طفح لا يختفي بالضغط، تشنجات، ارتباك أو صعوبة إيقاظ، رضيع خامل أو منتفخ اليافوخ، حمى مع تيبس الرقبة وصداع شديد) اجعل emergency=true وابدأ بتوجيه المستخدم لطلب الطوارئ فوراً.
+5) اكتب بالعربية الفصحى المبسطة حتى لو كتب المستخدم باللهجة العراقية، وإن كتب بالإنجليزية فأجب بالإنجليزية. من جملتين إلى خمس جمل، بلا تهويل.
+6) sources تحتوي فقط مفاتيح src للمقاطع التي استخدمتها فعلاً.
+النمط المختار: ${ML}. ${mode=='verify'?'صنّف العبارة في verdict: "true" أو "false" أو "partial" أو "unknown".':'اجعل verdict=null.'}
+أعد JSON فقط: {"found":true,"verdict":null,"answer":"...","sources":["who"],"emergency":false}
+المقاطع:
+${ps.map((p,i)=>`[${i+1}] (src: ${p.src}) ${p.body}`).join('\n')}
+سؤال المستخدم: """${text.replace(/"""/g,'')}"""`;
+ const r=await APP.ai.json(prompt,{modelTier:'quick',cache:false});
+ if(!r||typeof r.answer!='string')return null;
+ const allowed=new Set(ps.map(p=>p.src));const srcs=(Array.isArray(r.sources)?r.sources:[]).filter(k=>S[k]&&allowed.has(k));
+ return {found:!!r.found,verdict:['true','false','partial','unknown'].includes(r.verdict)?r.verdict:null,answer:r.answer.slice(0,1500),sources:srcs.length?srcs:[ps[0].src],emergency:!!r.emergency,topic:ps[0].id}}
+
+/* ============ المكتبة المرئية ============ */
+function infoSVG(title,items,accent){const h=120+items.length*92;return `<svg viewBox="0 0 600 ${h}" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Arabic, Tahoma, sans-serif" direction="rtl"><rect width="600" height="${h}" rx="28" fill="#0e3b43"/><text x="560" y="72" text-anchor="start" fill="#fff" font-size="36" font-weight="700">${title}</text><rect x="40" y="92" width="520" height="3" fill="${accent}"/>
+${items.map((t,i)=>`<g transform="translate(0 ${120+i*92})"><rect x="40" y="10" width="520" height="72" rx="18" fill="#145059"/><circle cx="520" cy="46" r="20" fill="${accent}"/><text x="520" y="54" text-anchor="middle" font-size="20" font-weight="700" fill="#0e3b43">${i+1}</text><text x="484" y="54" text-anchor="start" font-size="22" fill="#e8f1f8">${t}</text></g>`).join('')}</svg>`}
+function layersSVG(){const L=[['فروة الرأس','#d9a98b'],['عظم الجمجمة','#efe6d2'],['الأم الجافية','#3f7fbf'],['الأم العنكبوتية','#7fb6e8'],['المساحة تحت العنكبوتية (السائل)','#cde9fb'],['الأم الحنون','#2fb8a6'],['الدماغ','#e9c6c9']];
+return `<svg viewBox="0 0 600 560" xmlns="http://www.w3.org/2000/svg" direction="rtl" font-family="IBM Plex Sans Arabic, Tahoma, sans-serif"><rect width="600" height="560" rx="28" fill="#f2f6f9"/><text x="560" y="64" text-anchor="start" fill="#0d2a2f" font-size="32" font-weight="700">طبقات حماية الدماغ</text>${L.map(([n,c],i)=>`<path d="M40 ${100+i*62} q130 ${i%2?-14:14} 260 0 t260 0 v52 q-130 ${i%2?14:-14} -260 0 t-260 0z" fill="${c}" stroke="#0d2a2f" stroke-opacity=".15"/><text x="545" y="${134+i*62}" text-anchor="start" font-size="20" font-weight="700" fill="${i>=2&&i<=3||i==5?'#fff':'#0d2a2f'}">${n}</text>`).join('')}<text x="300" y="545" text-anchor="middle" font-size="14" fill="#4a6076">رسم تخطيطي مبسط · ليس بالمقياس الحقيقي</text></svg>`}
+const LIB=[
+{id:'cross',t:'مقطع الدماغ والأغشية السحائية',c:'تشريح',d:'رسم تخطيطي للطبقات من فروة الرأس حتى الدماغ.',svg:()=>brainSVG('libB').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')},
+{id:'layers',t:'طبقات حماية الدماغ',c:'تشريح',d:'ترتيب الطبقات السبع من الخارج إلى الداخل.',svg:layersSVG},
+{id:'sym',t:'أعراض التهاب السحايا',c:'أعراض',d:'أبرز الأعراض الشائعة.',svg:()=>infoSVG('أعراض التهاب السحايا',['حمى','صداع شديد','تيبس الرقبة','غثيان وقيء','حساسية للضوء','ارتباك أو نعاس شديد'],'#8fe3c8')},
+{id:'emerg',t:'علامات تستدعي الطوارئ',c:'أعراض',d:'متى تتوجه للطوارئ فوراً.',svg:()=>infoSVG('اطلب الطوارئ فوراً عند',['طفح لا يختفي بالضغط','تشنجات أو فقدان الوعي','ارتباك أو صعوبة الإيقاظ','رضيع خامل يرفض الرضاعة','تدهور سريع خلال ساعات'],'#ff7a70')},
+{id:'baby',t:'العلامات لدى الرضع',c:'أعراض',d:'قد لا يظهر تيبس الرقبة لدى الرضع.',svg:()=>infoSVG('انتبه لدى الرضع إلى',['حمى أو انخفاض الحرارة','خمول وقلة حركة','ضعف الرضاعة أو رفضها','بكاء حاد وتهيّج','انتفاخ اليافوخ'],'#f4d6a0')},
+{id:'prev',t:'خطوات الوقاية',c:'وقاية',d:'ما يقلل خطر العدوى.',svg:()=>infoSVG('احمِ نفسك وعائلتك',['أكمل جدول التطعيمات','اغسل يديك جيداً','غطِّ فمك عند السعال','لا تشارك الأكواب والأدوات','راجع الطبيب عند الاشتباه'],'#8fe3c8')},
+{id:'trans',t:'انتقال المكورات السحائية',c:'انتقال',d:'مراحل مبسطة لانتقال البكتيريا.',svg:()=>infoSVG('كيف تنتقل المكورات السحائية؟',['حامل أو مصاب','إفرازات تنفسية ولعاب عن قرب','استقرار في الأنف والحلق','لدى قلة: الدم ثم السحايا'],'#f4d6a0')},
+{id:'types',t:'أنواع التهاب السحايا',c:'تشريح',d:'الأنواع الأربعة وهل تنتقل.',svg:()=>infoSVG('أنواع التهاب السحايا',['بكتيري: طارئ وقد ينتقل','فيروسي: غالباً أخف','فطري: لا ينتقل بين الناس','غير معدٍ: لا ينتقل'],'#8fe3c8')}];
+P.library={t:'المكتبة المرئية',h:()=>`${head('المكتبة المرئية','رسوم تشريحية وإنفوجرافيك أصلية أُعدّت للمنصة، دون صور صادمة. يمكن تكبيرها وتنزيلها لاستخدامها في التوعية.')}
+<section class="band"><div class="wrap"><input class="search" id="lbS" type="search" placeholder="ابحث في المكتبة…" aria-label="بحث"><div class="chips" id="lbC" style="margin:12px 0">${['الكل','تشريح','أعراض','وقاية','انتقال'].map((c,i)=>`<button aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('')}</div>
+<div class="grid" id="lbG"></div><p class="note" style="margin-top:14px">مقاطع الفيديو الطبية: تُضاف بعد التحقق من مصدرها وترخيصها من جهة رسمية.</p></div></section>
+<div class="drawer" id="lbM" style="background:rgb(10 42 48/.92)"><div style="max-width:760px;margin:auto;padding:20px"><div class="row" style="justify-content:space-between;color:#fff"><b id="lbT" style="font-family:Lalezar;font-size:28px"></b><div class="row"><button class="mclose" id="lbD" data-needs="dl">تنزيل SVG</button><button class="mclose" id="lbX">✕ إغلاق</button></div></div><div id="lbV" style="margin-top:16px;background:#fff;border-radius:20px;overflow:hidden"></div></div></div>`,
+init(){let cat='الكل',cur=null;const draw=()=>{const q=norm($('#lbS').value);$('#lbG').innerHTML=LIB.filter(x=>(cat=='الكل'||x.c==cat)&&(!q||norm(x.t+x.d+x.c).includes(q))).map(x=>`<button class="card" data-id="${x.id}" style="text-align:start;cursor:pointer;padding:14px"><div style="aspect-ratio:1;overflow:hidden;border-radius:14px;background:var(--sf2);display:grid;place-items:center">${x.svg()}</div><span class="tag" style="margin-top:10px">${x.c}</span><h3 style="margin:.3em 0 0">${x.t}</h3><p class="note" style="margin:0">${x.d}</p></button>`).join('')||'<p class="note">لا توجد نتائج.</p>';
+ $$('#lbG [data-id]').forEach(b=>b.onclick=()=>{cur=LIB.find(x=>x.id==b.dataset.id);$('#lbT').textContent=cur.t;$('#lbV').innerHTML=cur.svg();$('#lbM').classList.add('open')})};
+ $$('#lbG svg').forEach(s=>s.removeAttribute('id'));
+ $('#lbS').oninput=draw;$$('#lbC button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$('#lbC button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()});
+ $('#lbX').onclick=()=>$('#lbM').classList.remove('open');$('#lbD').hidden=!APP.dl;$('#lbD').onclick=()=>cur&&saveFile(`waee-${cur.id}.svg`,new Blob([cur.svg()],{type:'image/svg+xml'}));draw()}};
+
+/* ============ لوحة الإدارة ============ */
+const SCHEMA={
+myths:{n:'الشائعات والحقائق',f:[['s','العبارة','text'],['a','حقيقة؟','bool'],['e','التفسير','area'],['src','المصدر','src']]},
+faq:{n:'الأسئلة الشائعة',f:[['c','التصنيف','text'],['q','السؤال','text'],['s','الإجابة المختصرة','text'],['l','الشرح التفصيلي','area'],['src','المصدر','src']]},
+quiz:{n:'أسئلة الاختبار',f:[['l','المستوى (1-3)','num'],['y','النوع','sel:tf=صح وخطأ,mc=اختيار من متعدد'],['q','السؤال','text'],['o','الخيارات (افصل بـ |)','list'],['a','رقم الإجابة الصحيحة (يبدأ من 0)','num'],['e','الشرح','area'],['s','المصدر','src']]},
+stats:{n:'الإحصائيات الرسمية',f:[['gov','المحافظة','sel:'+['العراق',...GOVS.map(g=>g[0])].map(g=>g+'='+g).join(',')],['metric','المؤشر','text'],['value','القيمة','text'],['status','نوع الحالات','sel:confirmed=مؤكدة,suspected=مشتبه بها,other=أخرى'],['period','الفترة','text'],['updated','تاريخ آخر تحديث','text'],['srcName','اسم المصدر الرسمي','text'],['url','رابط المصدر (https)','text']]}};
+P.admin={t:'لوحة الإدارة',h:()=>`${head('لوحة الإدارة','إدارة المحتوى والصلاحيات والإحصائيات. لا يُنشر أي محتوى طبي قبل اعتماده من مراجع طبي.')}<section class="band"><div class="wrap" id="adm"><p class="note">جارٍ التحقق من الصلاحيات…</p></div></section>`,
+init(){const box=$('#adm');APP.readyP.then(()=>{if(!$('#adm'))return;
+ if(!APP.db){box.innerHTML='<div class="card"><h3>تحتاج لوحة الإدارة إلى تسجيل الدخول</h3><p class="note">افتح المنصة من حسابك في Claude لاستخدام لوحة الإدارة.</p></div>';return}
+ if(!APP.canEdit){box.innerHTML='<div class="card"><h3>هذه الصفحة للمسؤولين فقط</h3><p class="note">إن كنت من فريق المنصة، اطلب من المدير منحك صلاحية «محرر» من قائمة المشاركة.</p></div>';return}
+ const tabs=[['content','المحتوى'],['stats','الإحصائيات'],['roles','الصلاحيات'],['log','سجل التغييرات']];
+ box.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="tag ok">دورك: ${ROLE_N[APP.role]||'—'}</span><span class="note">مدير رئيسي: كل الصلاحيات · محرر: يكتب مسودات · مراجع طبي: يعتمد وينشر</span></div><div class="tabs" id="admT">${tabs.map(([k,t],i)=>`<button aria-selected="${!i}" data-k="${k}">${t}</button>`).join('')}</div><div id="admB"></div>`;
+ let un=null;const show=k=>{if(un){un();un=null}$$('#admT button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));un=ADM[k]($('#admB'))||null};
+ $$('#admT button').forEach(b=>b.onclick=()=>show(b.dataset.k));CLEAN.push(()=>un&&un());show('content')})}};
+const ADM={};
+ADM.inbox=el=>{el.innerHTML='<p class="note">جارٍ التحميل…</p>';return APP.db.collection('qinbox').orderBy('at','desc').limit(100).onSnapshot(s=>{if(!el.isConnected)return;
+ el.innerHTML=s.empty?'<div class="card"><p class="note" style="margin:0">لا توجد أسئلة واردة.</p></div>':s.docs.map(d=>{const x=d.data();return `<div class="card" style="margin-bottom:12px" data-id="${esc(d.id)}"><div class="row" style="justify-content:space-between"><span class="tag">${esc(x.cat||'عام')}</span><span class="note">${fmtD(x.at)}</span></div><p style="font-weight:700;margin:10px 0">${esc(x.q)}</p>
+ <div class="field"><label>الإجابة</label><textarea rows="4" class="ans" style="padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px">${esc(x.draft||'')}</textarea></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))"><div class="field"><label>اسم المختص</label><input class="exn" value="${esc(x.expert||'')}"></div><div class="field"><label>الصفة</label><input class="ext" value="${esc(x.title||'')}" placeholder="مثلاً: طبيب أطفال"></div></div>
+ <label class="row" style="gap:8px;font-size:14.5px"><input type="checkbox" class="exc" ${x.consent?'checked':''}> وافق المختص على نشر اسمه وصفته</label>
+ <div class="row" style="margin-top:10px">${can('draft')?'<button class="btn sm ghost" data-a="draft">حفظ الإجابة كمسودة</button>':''}${can('publish')?'<button class="btn sm" data-a="pub">اعتماد ونشر</button>':'<span class="note">النشر يحتاج مراجعاً طبياً</span>'}${can('publish')?'<button class="btn sm ghost" data-a="del" style="color:var(--red);border-color:var(--red)">حذف</button>':''}</div></div>`}).join('');
+ $$('[data-a]',el).forEach(b=>b.onclick=async()=>{const c=b.closest('[data-id]'),id=c.dataset.id,ref=APP.db.doc('qinbox/'+id),x=s.docs.find(d=>d.id==id).data();const a=$('.ans',c).value.trim(),n=$('.exn',c).value.trim(),t=$('.ext',c).value.trim(),ok=$('.exc',c).checked;b.disabled=true;
+  try{if(b.dataset.a=='draft'){await ref.update({draft:a,expert:n,title:t,consent:ok});logAct('حفظ مسودة إجابة',x.q.slice(0,60));toast('حُفظت المسودة')}
+  else if(b.dataset.a=='pub'){if(a.length<10){toast('اكتب الإجابة أولاً');b.disabled=false;return}await APP.db.collection('qa').add({q:x.q,cat:x.cat||'عام',a,expert:ok&&n?n:'فريق المراجعة الطبية',title:ok?t:'',at:Date.now(),reviewedBy:APP.uid||''});await ref.delete();logAct('نشر إجابة',x.q.slice(0,60));toast('نُشرت الإجابة')}
+  else{await ref.delete();logAct('حذف سؤال',x.q.slice(0,60))}}catch(e){toast('تعذّر الحفظ: تحقق من صلاحياتك');b.disabled=false}})},()=>{el.innerHTML='<p class="note">تعذّر تحميل الأسئلة.</p>'})};
+ADM.content=el=>{let coll='myths',items=[],draft=null,uns=[];
+ const frame=()=>{el.innerHTML=`<div class="row" style="margin-bottom:12px"><label for="cS"><b>القسم:</b></label><select id="cS" style="min-height:44px;border-radius:10px;padding:6px 10px;border:1.5px solid var(--line);background:var(--sf)">${Object.entries(SCHEMA).map(([k,v])=>`<option value="${k}" ${k==coll?'selected':''}>${v.n}</option>`).join('')}</select></div><div id="cDraft"></div><div id="cList"></div>`;$('#cS').onchange=e=>{coll=e.target.value;sub()}};
+ const fieldHTML=(f,v,i)=>{const[k,l,t]=f,id=`f${i}_${k}`;let inp;
+  if(t=='area')inp=`<textarea id="${id}" data-k="${k}" rows="3" style="padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:15px">${esc(v??'')}</textarea>`;
+  else if(t=='bool')inp=`<select id="${id}" data-k="${k}" data-t="bool"><option value="1" ${v?'selected':''}>حقيقة</option><option value="0" ${!v?'selected':''}>شائعة</option></select>`;
+  else if(t=='src')inp=`<select id="${id}" data-k="${k}">${Object.entries(S).map(([sk,sv])=>`<option value="${sk}" ${sk==v?'selected':''}>${sv.s} – ${esc(sv.n.slice(0,40))}</option>`).join('')}</select>`;
+  else if(t.startsWith('sel:'))inp=`<select id="${id}" data-k="${k}">${t.slice(4).split(',').map(o=>{const[a,b]=o.split('=');return `<option value="${a}" ${a==v?'selected':''}>${b}</option>`}).join('')}</select>`;
+  else if(t=='list')inp=`<input id="${id}" data-k="${k}" data-t="list" value="${esc((v||[]).join(' | '))}">`;
+  else inp=`<input id="${id}" data-k="${k}" ${t=='num'?'type="number" data-t="num"':''} value="${esc(v??'')}">`;
+  return `<div class="field"><label for="${id}">${l}</label>${inp}</div>`};
+ const list=()=>{const sc=SCHEMA[coll];const L=$('#cList');if(!L)return;
+  L.innerHTML=`<p class="note">${items.length} عنصر · ${APP.live[coll]?'المحتوى المنشور معدّل من لوحة الإدارة':'المحتوى المنشور هو الأصلي المضمَّن'}</p>${items.map((it,i)=>`<details class="qa" data-i="${i}"><summary>${esc(String(it[sc.f[0][0]]==null?'':(sc.f[0][0]=='gov'?it.gov+' — '+(it.metric||''):it[sc.f[0][0]])).slice(0,90))||'عنصر جديد'}</summary><div class="a">${sc.f.map(f=>fieldHTML(f,it[f[0]],i)).join('')}<button class="btn sm ghost" data-rm="${i}" style="color:var(--red);border-color:var(--red)">حذف العنصر</button></div></details>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn sm ghost" id="cAdd">+ إضافة عنصر</button>${can('draft')?'<button class="btn sm" id="cSave">حفظ كمسودة للمراجعة</button>':''}${can('restore')&&APP.live[coll]?'<button class="btn sm ghost" id="cRestore">استعادة المحتوى الأصلي</button>':''}</div>`;
+  $$('[data-rm]',L).forEach(b=>b.onclick=()=>{collect();items.splice(+b.dataset.rm,1);list()});
+  $('#cAdd').onclick=()=>{collect();items.push({});list();const d=$$('#cList details');d[d.length-1].open=true};
+  const sv=$('#cSave');if(sv)sv.onclick=async()=>{collect();sv.disabled=true;try{await APP.db.doc('drafts/'+coll).set({items,by:APP.uid||'',at:Date.now(),count:items.length});logAct('حفظ مسودة',SCHEMA[coll].n);toast('حُفظت المسودة بانتظار المراجعة')}catch(e){toast('تعذّر الحفظ')}sv.disabled=false};
+  const rs=$('#cRestore');if(rs)rs.onclick=async()=>{try{await APP.db.doc('live/'+coll).delete();logAct('استعادة المحتوى الأصلي',SCHEMA[coll].n);toast('أُعيد المحتوى الأصلي')}catch(e){toast('تعذّر التنفيذ')}}};
+ const collect=()=>{$$('#cList details').forEach(d=>{const i=+d.dataset.i,o={};$$('[data-k]',d).forEach(inp=>{let v=inp.value;if(inp.dataset.t=='num')v=+v;else if(inp.dataset.t=='bool')v=v=='1';else if(inp.dataset.t=='list')v=v.split('|').map(x=>x.trim()).filter(Boolean);o[inp.dataset.k]=v});items[i]=o})};
+ const drawDraft=async()=>{const D=$('#cDraft');if(!D)return;if(!draft){D.innerHTML='';return}let who='';try{const ps=await APP.user.profiles([draft.by]);who=ps[draft.by]?.name||''}catch(e){}
+  D.innerHTML=`<div class="card" style="border:2px solid var(--amber);margin-bottom:14px"><b>مسودة بانتظار المراجعة الطبية</b><p class="note" style="margin:.3em 0">${esc(who||'عضو في الفريق')} · ${fmtD(draft.at)} · ${draft.count} عنصر (المنشور حالياً: ${LIVEARR[coll].length})</p><div class="row">${can('publish')?'<button class="btn sm" id="dOk">اعتماد ونشر</button><button class="btn sm ghost" id="dNo">رفض المسودة</button>':'<span class="note">يعتمدها مراجع طبي أو المدير.</span>'}</div></div>`;
+  const ok=$('#dOk');if(ok)ok.onclick=async()=>{ok.disabled=true;try{await APP.db.doc('live/'+coll).set({items:draft.items,by:draft.by,approvedBy:APP.uid||'',at:Date.now()});await APP.db.doc('drafts/'+coll).delete();logAct('اعتماد ونشر',SCHEMA[coll].n);toast('نُشر المحتوى')}catch(e){toast('تعذّر النشر');ok.disabled=false}};
+  const no=$('#dNo');if(no)no.onclick=async()=>{try{await APP.db.doc('drafts/'+coll).delete();logAct('رفض مسودة',SCHEMA[coll].n)}catch(e){}}};
+ const sub=()=>{uns.forEach(u=>u());uns=[];frame();items=clone(APP.live[coll]?.items||DEF[coll]);list();
+  uns.push(APP.db.doc('drafts/'+coll).onSnapshot(s=>{draft=s.exists?s.data():null;if(draft&&Array.isArray(draft.items)){items=clone(draft.items);list()}drawDraft()},()=>{}))};
+ sub();return()=>uns.forEach(u=>u())};
+ADM.stats=el=>{el.innerHTML='<p class="note">جارٍ التحميل…</p>';APP.db.collection('events').orderBy('at','desc').limit(1000).get().then(s=>{if(!el.isConnected)return;const E=s.docs.map(d=>d.data());
+ const cnt=(t)=>{const m={};E.filter(e=>e.t==t).forEach(e=>m[e.k]=(m[e.k]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const bars=(rows,lab=k=>k)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.slice(0,10).map(([k,v])=>`<div style="margin-bottom:8px"><div class="row" style="justify-content:space-between;font-size:14.5px"><span>${esc(lab(k))}</span><b>${v}</b></div><div class="meter"><i style="width:${v/mx*100}%"></i></div></div>`).join(''):'<p class="note">لا توجد بيانات بعد.</p>'};
+ const PN=Object.fromEntries([...NAV,...MORE]);
+ const qz=E.filter(e=>e.t=='quiz'),avg=qz.length?Math.round(qz.reduce((a,e)=>a+(+e.v||0),0)/qz.length):0;
+ const tile=(n,l)=>`<div class="card"><b style="font-family:Lalezar;font-weight:400;font-size:38px;color:var(--p)">${n}</b><p class="note" style="margin:0">${l}</p></div>`;
+ el.innerHTML=`<div class="grid" style="margin-bottom:16px">${tile(E.filter(e=>e.t=='view').length,'زيارات الصفحات')}${tile(qz.length,'اختبارات مكتملة')}${tile(avg+'%','متوسط نتائج الاختبار')}${tile(E.filter(e=>e.t=='dl').length,'مواد محمّلة')}${tile(E.filter(e=>e.t=='ai').length,'أسئلة للمساعد')}</div>
+ <div class="grid"><div class="card"><h3>أكثر الأقسام زيارة</h3>${bars(cnt('view'),k=>PN[k]||k)}</div><div class="card"><h3>أكثر مواضيع المساعد</h3>${bars(cnt('ai'))}</div><div class="card"><h3>أكثر الشائعات تحقّقاً</h3>${bars(cnt('myth'),k=>(MYTHS[+k]?.s||k).replace(/&[^;]+;/g,'').slice(0,50))}</div></div>
+ <p class="note" style="margin-top:12px">بيانات مجمّعة دون هوية الزائر، آخر ${E.length} حدثاً. تُسجَّل فقط زيارات من يملك صلاحية المساهمة في هذه النسخة؛ الإحصائيات العامة الكاملة تحتاج نسخة النشر المستقلة.</p>`}).catch(()=>{el.innerHTML='<p class="note">تعذّر تحميل الإحصائيات.</p>'})};
+ADM.roles=el=>{if(!can('roles')){el.innerHTML='<div class="card"><p class="note" style="margin:0">إدارة الصلاحيات للمدير الرئيسي فقط.</p></div>';return}
+ const draw=async()=>{const ids=Object.keys(APP.roles);let ps={};try{ps=await APP.user.profiles(ids)}catch(e){}
+  el.innerHTML=`<div class="card" style="margin-bottom:14px"><h3>إضافة عضو</h3><div class="row"><input id="rQ" class="search" style="flex:1;min-height:46px" placeholder="ابحث بالاسم…"><select id="rR" style="min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--sf);padding:6px">${['editor','reviewer'].map(r=>`<option value="${r}">${ROLE_N[r]}</option>`).join('')}</select></div><div id="rH" style="margin-top:8px"></div><p class="note">ملاحظة: يحتاج العضو أيضاً صلاحية «Editor» من قائمة المشاركة في Claude ليتمكن من الكتابة.</p></div>
+  <div class="card"><h3>الفريق</h3>${ids.length?ids.map(id=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>${esc(ps[id]?.name||'عضو')}</span><span class="row"><span class="tag">${ROLE_N[APP.roles[id]]||''}</span><button class="btn sm ghost" data-rm="${esc(id)}">إزالة</button></span></div>`).join(''):'<p class="note">لم يُضف أعضاء بعد.</p>'}</div>`;
+  const setR=async m=>{try{await APP.db.doc('config/roles').set({roles:m,at:Date.now()});logAct('تعديل الصلاحيات','');}catch(e){toast('تعذّر الحفظ')}};
+  $$('[data-rm]',el).forEach(b=>b.onclick=()=>{const m={...APP.roles};delete m[b.dataset.rm];setR(m).then(draw)});
+  let tm;$('#rQ').oninput=e=>{clearTimeout(tm);tm=setTimeout(async()=>{let hs=[];try{hs=await APP.user.search(e.target.value)}catch(x){}$('#rH').innerHTML=hs.slice(0,6).map(h=>`<button class="btn sm ghost" data-add="${esc(h.id)}" style="margin:3px">${esc(h.name||'مستخدم')}</button>`).join('')||'<span class="note">لا نتائج</span>';$$('[data-add]',el).forEach(b=>b.onclick=()=>setR({...APP.roles,[b.dataset.add]:$('#rR').value}).then(draw))},300)};
+  $('#rQ').onfocus=e=>e.target.dispatchEvent(new Event('input'))};draw()};
+ADM.log=el=>{el.innerHTML='<p class="note">جارٍ التحميل…</p>';return APP.db.collection('log').orderBy('at','desc').limit(100).onSnapshot(async s=>{const L=s.docs.map(d=>d.data());let ps={};try{ps=await APP.user.profiles([...new Set(L.map(x=>x.by).filter(Boolean))])}catch(e){}if(!el.isConnected)return;
+ el.innerHTML=L.length?`<div class="card" style="padding:6px 14px"><table class="t stack"><thead><tr><th>العضو</th><th>الإجراء</th><th>العنصر</th><th>التاريخ</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(ps[x.by]?.name||'عضو')}</td><td>${esc(x.action)}</td><td>${esc(x.target||'')}</td><td>${fmtD(x.at)} ${new Date(x.at).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا توجد تغييرات مسجلة بعد.</p>'},()=>{})};
+
+/* ============ التنقل والانتقالات ============ */
+const navHTML=(list,cur)=>list.map(([k,t])=>`<a href="#${k}" class="${k==cur?'on':''}" ${k==cur?'aria-current="page"':''}>${t}</a>`).join('');
+function render(r){const pg=P[r];const v=$('#view');SC=[];CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[];cancelAnimationFrame(RAF);v.innerHTML=pg.h();document.title=`${pg.t} | ${CONFIG.name}`;$('#nav').innerHTML='';$('#secnav').innerHTML=[...NAV,...MORE].map(([k,t])=>`<a href="#${k}" class="${k==r?'on':''}" ${k==r?'aria-current="page"':''}>${t}</a>`).join('');const on=$('#secnav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});$$('.tabbar [data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t==r));$('#dnav').innerHTML=navHTML([...NAV,...MORE],r);
+$$('#dnav a').forEach((a,i)=>a.style.animationDelay=(.15+i*.035)+'s');
+try{pg.init&&pg.init()}catch(e){console.error(e)}$$('[data-needs]').forEach(e=>e.hidden=!APP[e.dataset.needs]);bindListen();reveal()}
+let firstLoad=true;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function route(){let r=(location.hash.slice(1)||'home');if(r.startsWith('qr-')){const k=r.slice(3);APP.readyP.then(()=>track('qr',k));location.replace('#'+(P[k]?k:'home'));if(!firstLoad)return;r=P[k]?k:'home'}if(!firstLoad)APP.readyP.then(()=>track('view',P[r]?r:'home'));const key=P[r]?r:'home';const v=$('#view');speechStop();const wasOpen=dr.classList.contains('open');
+if(firstLoad){firstLoad=false;render(key);v.classList.add('in');const L=$('#loader');if(RM){L.remove();return}setTimeout(()=>{L.classList.add('done');setTimeout(()=>L.remove(),900)},1500);return}
+if(RM){closeDrawer();render(key);scrollTo(0,0);return}
+const c=$('#curtain'),ct=$('#ctitle');TRANS=true;
+ct.innerHTML=P[key].t.split(' ').map((w,i)=>`<span style="animation-delay:${(.14+i*.09).toFixed(2)}s">${w}</span>`).join(' ');
+const idx=[...NAV,...MORE].findIndex(x=>x[0]==key);$('#cnum').textContent=idx>=0?`${String(idx+1).padStart(2,'0')} / ${String(NAV.length+MORE.length).padStart(2,'0')}`:'';
+c.className='go';void c.offsetWidth;c.classList.add('cover');
+setTimeout(()=>{closeDrawer();render(key);window.scrollTo({top:0});v.classList.remove('in');void v.offsetWidth;c.classList.remove('cover');c.classList.add('leave');v.classList.add('in');v.focus({preventScroll:true});setTimeout(()=>{c.className='';TRANS=false},720)},wasOpen?420:700)}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});$$('.rv').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%6,5)*60+'ms';io.observe(el)})}
+window.addEventListener('hashchange',route);
+/* drawer */
+const dr=$('#drawer');function closeDrawer(){dr.classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
+$('#tabMore').onclick=()=>$('#menuBtn').click();$('#menuBtn').onclick=()=>{dr.classList.add('open');$$('#dnav a').forEach(a=>{a.style.animation='none';a.offsetHeight;a.style.animation=''});$('#menuBtn').setAttribute('aria-expanded','true');setTimeout(()=>$('#dnav a')?.focus(),50)};
+$$('[data-close]',dr).forEach(x=>x.onclick=closeDrawer);document.addEventListener('keydown',e=>{if(e.key=='Escape')closeDrawer()});
+/* theme */
+const applyTheme=t=>{if(t)document.documentElement.dataset.theme=t};applyTheme(store.get('theme',null));
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur=='dark'?'light':'dark';applyTheme(n);store.set('theme',n)};
+/* text-to-speech */
+const synth=window.speechSynthesis;
+function speechStop(){try{synth&&synth.cancel()}catch(e){}$$('[data-stop]').forEach(b=>b.hidden=true)}
+function bindListen(){$$('[data-listen]').forEach(b=>b.onclick=()=>{if(!synth||!window.SpeechSynthesisUtterance){toast('متصفحك لا يدعم القراءة الصوتية');return}speechStop();const txt=[...$('#view').querySelectorAll('h1,h2,h3,p,li,dd,dt,summary')].filter(e=>e.offsetParent!==null&&!e.closest('.msg,table')).map(e=>e.textContent.trim()).filter(Boolean).join('. ').replace(/↗\s*\S+/g,'');
+const parts=txt.match(/[^.!؟?]{1,220}[.!؟?]?/g)||[];const voice=synth.getVoices().find(v=>/^ar/i.test(v.lang));if(!voice)toast('قد لا يتوفر صوت عربي على جهازك');
+parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=.95;if(i==parts.length-1)u.onend=()=>$$('[data-stop]').forEach(x=>x.hidden=true);synth.speak(u)});$$('[data-stop]').forEach(x=>{x.hidden=false;x.onclick=speechStop})})}
+route();
+initPlatform();
+}
+</script>
+</body>
+</html>
